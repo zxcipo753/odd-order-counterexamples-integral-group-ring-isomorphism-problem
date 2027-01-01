@@ -1,0 +1,32 @@
+{
+  "title": "Non-isomorphic finite groups of odd order with isomorphic integral group rings",
+  "description": "<p>Does the integral group ring of a finite group of odd order determine the group up to isomorphism? We give a negative answer by constructing five pairwise non-isomorphic groups of order 5<sup>11</sup> · 149<sup>150</sup> · 199<sup>150</sup> with isomorphic augmented integral group rings. The groups arise from 625 linear twists of a semidirect product. An alternating form on a two-dimensional vector space over the field of five elements classifies the twists, with 125 maps in each isomorphism class.</p><p>Two normal Sylow subgroups constrain changes of generators through their commutator maps. In the group algebra their central idempotents permit different conjugations on different lines. We compare two localized isomorphisms by a rational unit of fifth power one, correct a central commutator on coincident lines, and factor the unit into elementary matrices. A single Chinese remainder calculation produces an integral isomorphism and its inverse. Changing the distinguished prime gives an explicit element of order five in the central Picard group. The release includes the self-contained proof and a deterministic Python program for independent finite checks.</p>",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2027-01-01",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "integral group rings",
+    "isomorphism problem",
+    "finite groups of odd order",
+    "central Picard group",
+    "group bases"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/odd-order-counterexamples-integral-group-ring-isomorphism-problem",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
