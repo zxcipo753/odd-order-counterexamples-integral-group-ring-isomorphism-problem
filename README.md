@@ -1,16 +1,20 @@
 # Five groups of odd order and a central Picard class of their common integral group ring
 
-Qian Peng and Peiwei Wu · January 1, 2027 · Release 1.0.1
+Qian Peng and Peiwei Wu · January 1, 2027 · Release 1.0.2
 
 [Manuscript](main.tex) · [Verification program](verify.py) · [Citation](CITATION.cff) · [Repository](https://github.com/zxcipo753/odd-order-counterexamples-integral-group-ring-isomorphism-problem)
 
 An alternating form classifies all 625 linear twists in a family of groups of order $5^{11}\cdot149^{150}\cdot199^{150}$. The five isomorphism types have a common augmented integral group ring $\mathbb ZG$. We construct an explicit class of exact order five in $\operatorname{Picent}(\mathbb ZG)$.
 
-## Prior work and the correction in this release
+## Prior work and release history
 
 Diego García-Lucas gave the first public odd-order counterexamples in [*Infinite families of odd-order groups with isomorphic integral group rings*](https://github.com/diegog-l/oddiso), dated **5 December 2026**. [Theorem A](https://github.com/diegog-l/oddiso/blob/c7a48a90b12910bffead870e2003bd22c2c8e316/odd_iso_family.tex#L66-L80) gives $p$ pairwise non-isomorphic, directly indecomposable groups with isomorphic integral group rings for every pair of distinct odd primes $p,q$. These two-prime families already include five groups when $p=5$. [Lemmas 2.3–2.4](https://github.com/diegog-l/oddiso/blob/c7a48a90b12910bffead870e2003bd22c2c8e316/odd_iso_family.tex#L144-L204) give the single-scalar Chinese remainder approximation and the elementary factorization used to apply it.
 
-[Version 1.0.0](https://doi.org/10.5281/zenodo.25859618) omitted this prior work. Version 1.0.1 corrects that omission and explains which parts of the construction depend on the two normal factors of this three-prime family. Deleting either factor makes all its twists isomorphic. The proof for this family is self-contained.
+[Version 1.0.0](https://doi.org/10.5281/zenodo.25859618) omitted this prior work. [Version 1.0.1](https://doi.org/10.5281/zenodo.25860674) corrected that omission and explained which parts of the construction depend on the two normal factors of this three-prime family. Version 1.0.2 attaches the accompanying Lean 4 formalization archive (`odd-order-isomorphism-problem-integral-group-rings-lean4-v102.tar.gz`) without altering any numbered mathematical statement. Deleting either normal factor makes all twists in this family isomorphic. The proof for this family is self-contained.
+
+## Formalization
+
+The release archive `odd-order-isomorphism-problem-integral-group-rings-lean4-v102.tar.gz` (distributed under the MIT License for its original Lean 4 sources and verification scripts) formalizes all sixteen numbered results of the manuscript (Theorem A, eleven lemmas, and four propositions) in Lean 4.35.0 against Mathlib, with independent replay verification using Lean's kernel checker, `leanchecker-paranoid`, and `nanoda_bin` under the standard foundational axioms (`propext`, `Classical.choice`, and `Quot.sound`). Examples 8.2–8.3 and unnumbered discussion remain outside the formalization; classical choice fixes finite orbit representatives and complements rather than imposing the optional lexicographic ordering of Section 10, and no Lean proof depends on `verify.py`.
 
 ## Reading the proof
 
@@ -47,4 +51,4 @@ The program checks quotient projectors by integer convolution. At precision 150 
 
 ## Citation and license
 
-Use [CITATION.cff](CITATION.cff) for this release. The DOI above identifies version 1.0.0. [Zenodo metadata](.zenodo.json) accompanies the source. The manuscript and program are distributed under [Creative Commons Attribution 4.0 International](LICENSE). Correspondence may be sent to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au).
+Use [CITATION.cff](CITATION.cff) for this release. [Zenodo metadata](.zenodo.json) accompanies the source. The manuscript and Python verification program are distributed under [Creative Commons Attribution 4.0 International](LICENSE); the accompanying Lean 4 formalization archive is distributed separately under the MIT License. Correspondence may be sent to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au).

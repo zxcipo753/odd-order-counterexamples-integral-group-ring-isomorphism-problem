@@ -1691,8 +1691,13 @@ The proof of Theorem~\ref{thm:main} is independent of the program.
 \noindent\emph{Software and source.} See the
 \href{https://github.com/zxcipo753/odd-order-counterexamples-integral-group-ring-isomorphism-problem}{companion repository}.
 
+\section*{Formalization}
+The accompanying Lean~4 archive
+\begin{center}\small\texttt{odd-order-isomorphism-problem-integral-group-rings-lean4-v102.tar.gz}\end{center}
+formalizes all sixteen numbered results of this manuscript (Theorem~\ref{thm:main}, eleven lemmas, and four propositions) in Lean~4.35.0 against Mathlib, with independent replay verification using Lean's kernel checker, \texttt{leanchecker-paranoid}, and \texttt{nanoda\_bin} under the standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The two numbered examples (Examples~\ref{ex:line} and~\ref{ex:nonlinear}) and unnumbered remarks remain outside the formalization; finite orbit representatives and complements are fixed using classical choice rather than the optional lexicographic convention of Section~10, and no Lean proof depends on \texttt{verify.py}.
+
 \section*{Author contributions and AI disclosure}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 
