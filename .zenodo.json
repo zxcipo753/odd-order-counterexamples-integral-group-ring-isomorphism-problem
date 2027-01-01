@@ -1,8 +1,8 @@
 {
-  "title": "Non-isomorphic finite groups of odd order with isomorphic integral group rings",
-  "description": "<p>Does the integral group ring of a finite group of odd order determine the group up to isomorphism? We give a negative answer by constructing five pairwise non-isomorphic groups of order 5<sup>11</sup> · 149<sup>150</sup> · 199<sup>150</sup> with isomorphic augmented integral group rings. The groups arise from 625 linear twists of a semidirect product. An alternating form on a two-dimensional vector space over the field of five elements classifies the twists, with 125 maps in each isomorphism class.</p><p>Two normal Sylow subgroups constrain changes of generators through their commutator maps. In the group algebra their central idempotents permit different conjugations on different lines. We compare two localized isomorphisms by a rational unit of fifth power one, correct a central commutator on coincident lines, and factor the unit into elementary matrices. A single Chinese remainder calculation produces an integral isomorphism and its inverse. Changing the distinguished prime gives an explicit element of order five in the central Picard group. The release includes the self-contained proof and a deterministic Python program for independent finite checks.</p>",
+  "title": "Five groups of odd order and a central Picard class of their common integral group ring",
+  "description": "First released on 2027-01-01 (v1.0.0 DOI: 10.5281/zenodo.25859618). Version 1.0.1 adds full attribution to Diego Garcia-Lucas (5 December 2026) for the odd-order counterexamples and elementary approximation method, and reframes the manuscript around its independent five-group classification and explicit central Picard class.<p>Diego García-Lucas gave the first public odd-order counterexamples in <a href=\"https://github.com/diegog-l/oddiso\">Infinite families of odd-order groups with isomorphic integral group rings</a>. Theorem A gives p pairwise non-isomorphic groups with isomorphic integral group rings for every pair of distinct odd primes p and q. Lemmas 2.3–2.4 give the single-scalar approximation and elementary factorization.</p><p>For the three-prime family of order 5<sup>11</sup> · 149<sup>150</sup> · 199<sup>150</sup>, an alternating form classifies all 625 linear twists into five isomorphism types of 125 twists each. We compare the two quotient actions and their localized ring maps, correcting a central commutator when stabilizer lines coincide. A uniform denominator bound for arbitrary words in the square-zero terms gives explicit augmentation-preserving integral isomorphisms at precision 150.</p><p>Changing the distinguished prime to 5 gives an explicit class of exact order five in the central Picard group of the common ring. The release includes a self-contained proof and a standalone deterministic Python verifier for selected finite identities using exact arithmetic.</p>",
   "upload_type": "software",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2027-01-01",
   "creators": [
     {
@@ -26,6 +26,11 @@
     {
       "identifier": "https://github.com/zxcipo753/odd-order-counterexamples-integral-group-ring-isomorphism-problem",
       "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/diegog-l/oddiso/blob/c7a48a90b12910bffead870e2003bd22c2c8e316/odd_iso_family.tex",
+      "relation": "cites",
       "scheme": "url"
     }
   ]

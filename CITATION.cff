@@ -1,7 +1,7 @@
 cff-version: "1.2.0"
 message: "Please cite this release when using the manuscript or its verification program."
 type: software
-title: "Non-isomorphic finite groups of odd order with isomorphic integral group rings"
+title: "Five groups of odd order and a central Picard class of their common integral group ring"
 authors:
   - given-names: "Qian"
     family-names: "Peng"
@@ -10,7 +10,7 @@ authors:
   - given-names: "Peiwei"
     family-names: "Wu"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2027-01-01"
 repository-code: "https://github.com/zxcipo753/odd-order-counterexamples-integral-group-ring-isomorphism-problem"
 license: CC-BY-4.0
@@ -21,9 +21,24 @@ keywords:
   - central Picard group
   - group bases
 abstract: >-
-  Five pairwise non-isomorphic groups of odd order have isomorphic
-  augmented integral group rings. The manuscript constructs the
-  isomorphisms by the Chinese remainder theorem and exhibits a class
-  of order five in the central Picard group. The accompanying Python
-  program checks finite-field, group, commutator and group algebra
-  calculations using exact arithmetic.
+  An alternating form classifies 625 linear twists of order
+  5^11 * 149^150 * 199^150 into five group isomorphism types with
+  a common integral group ring. Diego García-Lucas gave the first
+  public odd-order counterexamples for every pair of distinct odd
+  primes and the single-scalar elementary approximation method
+  (5 December 2026, Theorem A and Lemmas 2.3–2.4). For this three-prime
+  family we compare two localized maps, bound denominators uniformly
+  for arbitrary words in the square-zero terms, and exhibit an explicit
+  central Picard class of exact order five. A standalone deterministic
+  Python program checks selected identities by exact arithmetic.
+references:
+  - type: unpublished
+    status: preprint
+    title: "Infinite families of odd-order groups with isomorphic integral group rings"
+    authors:
+      - given-names: "Diego"
+        family-names: "García-Lucas"
+    year: 2026
+    notes: "Preprint dated 5 December 2026. See Theorem A and Lemmas 2.3–2.4."
+    repository-code: "https://github.com/diegog-l/oddiso"
+    url: "https://github.com/diegog-l/oddiso/blob/c7a48a90b12910bffead870e2003bd22c2c8e316/odd_iso_family.tex"

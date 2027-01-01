@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Finite checks for odd-order groups with isomorphic integral group rings.
+"""Five groups of odd order and a central Picard class of their common integral group ring.
 
 F_25 is encoded as a+5*b for a+b*omega. Coefficients of M have the order
 Y_A, Y_B, Z_A, Z_B, D. The checks use reductions proved in the text. They
-do not enumerate the full groups or presume that local freeness is enough.
+do not enumerate the full groups or prove integral descent. The orbit
+and quotient checks use F=f. See main.tex for the comparison with Diego
+García-Lucas, odd_iso_family.tex (5 December 2026), Lemmas 2.3-2.4,
+https://github.com/diegog-l/oddiso.
 """
 from itertools import product
-from math import gcd, isqrt
+from math import gcd, isqrt, prod
 
 
 if not __debug__:
@@ -152,18 +155,23 @@ def check_group():
     print("P: carries, 9 basis directions, power map and both conjugations OK")
 
 
+# (ell, j^2, xi, zeta) in the two coefficient fields K.
+fields = ((149, 2, (10, 71), (54, 41)), (199, 3, (28, 96), (130, 85)))
+
+
+def ff_mul(ell, d, v, w):
+    a, b = v
+    c, h = w
+    return ((a*c + d*b*h) % ell, (a*h + b*c) % ell)
+
+
 def ff_power(ell, d, u, n):
-    # Square root j of d, over the indicated prime field.
-    def times(v, w):
-        a, b = v
-        c, h = w
-        return ((a*c + d*b*h) % ell, (a*h + b*c) % ell)
     out = (1, 0)
     while n:
         if n & 1:
-            out = times(out, u)
+            out = ff_mul(ell, d, out, u)
         n //= 2
-        u = times(u, u)
+        u = ff_mul(ell, d, u, u)
     return out
 
 
@@ -172,7 +180,6 @@ def tensor(u, v):
 
 
 def check_representations():
-    fields = [(149, 2, (10, 71), (54, 41)), (199, 3, (28, 96), (130, 85))]
     for ell, d, xi, zeta in fields:
         assert all(ell % i for i in range(2, isqrt(ell) + 1))
         assert pow(d, (ell-1)//2, ell) == ell-1
@@ -282,7 +289,9 @@ def check_twists():
                   for x, y in product(E, repeat=2))
         assert hom == (value == 0)
     assert sizes == [125]*5
-    assert {boundary(tuple(mul[a][x] for x in f)) for a in k} == set(k)
+    values = [boundary(tuple(mul[t][x] for x in f)) for t in k]
+    assert values == [0, 2, 4, 1, 3]
+    assert all(values[i] != values[j] for i in k for j in range(i))
     print("Twist fibers:", sizes, "with exactly 125 liftable differences")
 
 
@@ -296,6 +305,7 @@ def section(L):
 
 reps = {L: section(L) for L in spaces}
 coset = {L: {add[u][y]: u for u in reps[L] for y in L} for L in spaces}
+# All local maps and both comparison grids below use the twist F=f.
 cs = {L: (0 if L == zero else mul[f[x]][inv[x]])
       for L in proper for x in [max(L)]}
 
@@ -325,15 +335,26 @@ def check_local():
             s = lifts[x]
             assert sigma(L, 0, s) == sigma(L, 1, s)
             assert pm(pi(s), sigma(L, 0, s))[1][:4] == (0, 0, 0, mul[cs[L]][x])
-    print("Local maps: coefficient relation for all seven proper subspaces")
+    print("Local maps for F=f: coefficient relation for all seven proper subspaces")
 
 
-def check_comparison():
+def kernel(rho):
+    return frozenset(x for x in E if pair[rho][x] == 0)
+
+
+def correction(J, delta):
+    feasible = [y for y in J if all(pair[x][add[delta][y]] == 0 for x in J)]
+    assert len(feasible) == 1
+    return feasible[0]
+
+
+def comparison_counts(subspaces):
     # In the corner and transport equations keep the P-coordinate and the
     # label of the commuting rational unit separate. Its existence and
     # fifth-power relation are proved by the Fourier calculation in the paper.
-    norb = ncell = corrected = ntr = 0
-    for A, B in product(spaces, repeat=2):
+    norb = ncell = ntr = 0
+    corrected = {L: 0 for L in subspaces if len(L) == 5}
+    for A, B in product(subspaces, repeat=2):
         if A == B == full:
             continue
         a = {x: sigma(A, 0, lifts[x]) for x in E}
@@ -353,16 +374,15 @@ def check_comparison():
             elif A == full:
                 w0 = ga(cs[B])
             else:
-                feasible = [y for y in J if all(
-                    pair[x][add[delta][y]] == 0 for x in J)]
-                assert len(feasible) == 1
-                y = feasible[0]
+                y = correction(J, delta)
                 tag = neg[y]
                 w0 = (0, (0, 0, 0, add[delta][y], 0))
                 if y:
                     assert A == B == J
-                    assert any(pair[x][delta] for x in J)
-                    corrected += 1
+                    uncorrected = (0, (0, 0, 0, delta, 0))
+                    assert any(pm(uncorrected, b[x]) != pm(a[x], uncorrected)
+                               for x in J)
+                    corrected[J] += 1
             for x in J:
                 assert pm(w0, b[x]) == pm(a[x], w0)
             # Transport by lifts of one linear complement of the intersection.
@@ -390,8 +410,59 @@ def check_comparison():
                     target = (coset[A][add[i][x]], coset[B][add[j][x]])
                     assert pm(orbit[target], b[x]) == pm(a[x], w)
                     ntr += 1
-    assert (norb, ncell, corrected, ntr) == (159, 3135, 24, 78375)
-    print("Comparison: 159 orbits, 3135 cells, 78375 transports, 24 corrections")
+    assert all(count == 4 for count in corrected.values())
+    return norb, ncell, ntr, sum(corrected.values())
+
+
+def check_comparison():
+    # One grid per ordered subspace pair, without Fourier multiplicities.
+    label_lines = [kernel(rho) for rho in (lam, mu, nu)]
+    assert len(set(label_lines)) == 3 and set(label_lines) <= set(lines)
+    for name, subspaces, expected in (
+            ("all six lines", spaces, (159, 3135, 78375, 24)),
+            ("three realizable line types", [zero, *label_lines, full],
+             (84, 1680, 42000, 12))):
+        counts = comparison_counts(subspaces)
+        assert counts == expected
+        orbits, cells, transports, corrections = counts
+        print(f"Comparison for F=f ({name}): {orbits} orbits, {cells} cells, "
+              f"{transports} transports, {corrections} corrections")
+
+
+def check_nonlinear():
+    # phi(y) = Tr_{K/F_ell}(y_0). Check the matching indices of B_phi.
+    matches = {(u, v) for u, v in product(E, repeat=2) if tensor(u, v) == 0}
+    assert matches == {(u, mul[neg[lam]][mul[inv[mu]][u]]) for u in E}
+    assert {v for _, v in matches} == full
+    J = kernel(nu)
+    x0 = enc(1, 1)
+    assert J == {mul[t][x0] for t in k}
+    delta = sub[d(J, 1)][d(J, 0)]
+    assert (cs[J], delta) == (enc(4, 2), enc(4, 1))
+    assert (pair[x0][delta], pair[x0][x0]) == (2, 1)
+    k0 = correction(J, delta)
+    assert k0 == enc(3, 3)
+    assert [pair[rho][neg[k0]] for rho in (lam, mu, nu)] == [4, 1, 0]
+    for ell, disc, _, zeta in fields:
+        basis = ((1, 0), (0, 1))
+        gram = [[2*ff_mul(ell, disc, a, b)[0] % ell for b in basis] for a in basis]
+        assert gram == [[2, 0], [0, 2*disc]]
+        # Test each nonidentity power of Z(-k0) on every field element
+        # against both basis vectors of the other input. These are scalar
+        # checks on the matched coordinates, not a list of all ell^50 indices.
+        for t in range(1, 5):
+            z = mul[t][neg[k0]]
+            left = ff_power(ell, disc, zeta, pair[lam][z])
+            right = ff_power(ell, disc, zeta, pair[mu][z])
+            assert ff_mul(ell, disc, left, right) == (1, 0)
+            assert pair[nu][z] == 0
+            images = [ff_mul(ell, disc, right, b) for b in basis]
+            for a in product(range(ell), repeat=2):
+                image = ff_mul(ell, disc, left, a)
+                assert (image == a) == (a == (0, 0))
+                for b, other in zip(basis, images):
+                    assert ff_mul(ell, disc, image, other) == ff_mul(ell, disc, a, b)
+    print("Nonlinear correction for F=f: matching, trace pairing and reciprocal actions OK")
 
 
 # In the last component use integer coefficient vectors in the group
@@ -459,6 +530,7 @@ def check_trivial():
                 for t in small:
                     a, u = divmod(t, 25)
                     out[25*a + sub[u][mul[a][mul[c][x]]]] = ej[j][t]
+                assert out == ej[(j + form[mul[c][x]]) % 5]
                 targets.add(ej.index(out))
             assert targets == set(k)
         # After transporting the entries, the product of z^j is 1.
@@ -466,7 +538,7 @@ def check_trivial():
     assert sums(outer) == [25] + [0]*124
     for i, j in product(range(7), repeat=2):
         assert times(outer[i], outer[j]) == scale(25 if i == j else 0, outer[i])
-    print("QP component: 7 central projectors, 30 subprojectors, conjugation OK")
+    print("QP for F=f: 7 central projectors, 30 subprojectors, conjugation OK")
 
 
 def matmul(a, b):
@@ -529,6 +601,66 @@ def check_factorization():
     print("Stabilization and direct approximation controls OK")
 
 
+def quotient_product(terms, d):
+    """Multiply the scaled transvections in a five-entry quotient block.
+
+    Work over Z[C_5] before mapping the generator z to z e_0 in the
+    corner. Entry (i,j) is a vector of coefficients of 1,z,...,z^4.
+    """
+    matrix = [[[int(i == j and h == 0) for h in k] for j in k] for i in k]
+    for i, j, sign, power in terms:
+        # Right multiplication adds sign*d*z^power times column i to j.
+        assert i != j
+        for row in matrix:
+            for h, coeff in enumerate(row[i]):
+                row[j][(h + power) % 5] += sign*d*coeff
+    return matrix
+
+
+def check_precision_150():
+    # Section 9.1 for c_vartheta != 0, in increasing index order.
+    # Each W(z^j)W(-1) uses the ordered positions (j,0).
+    terms = []
+    for j in range(1, 5):
+        terms.extend([(j, 0, 1, j), (0, j, -1, -j), (j, 0, 1, j),
+                      (j, 0, -1, 0), (0, j, 1, 0), (j, 0, -1, 0)])
+    reverse = [(i, j, -s, h) for i, j, s, h in reversed(terms)]
+    assert len(terms) == 24
+    ident = quotient_product([], 0)
+    for factors, sign in ((terms, 1), (reverse, -1)):
+        w = quotient_product(factors, 1)
+        for i, j, h in product(k, repeat=3):
+            assert w[i][j][h] == int(i == j and h == sign*i % 5)
+
+    primes = (5, 149, 199)
+    a = 150
+    modulus = prod(p**a for p in primes)
+    for r in (199, 5):
+        local_modulus = r**a
+        m = modulus // local_modulus
+        d = m * pow(m, -1, local_modulus)
+        assert 0 <= d < modulus and len(str(d)) == 776
+        assert all(d % p**a == int(p == r) for p in primes)
+        for factors, inverse in ((terms, reverse), (reverse, terms)):
+            u = quotient_product(factors, d)
+            w = quotient_product(factors, 1)
+            assert quotient_product(factors + inverse, d) == ident
+            for i, j, h in product(k, repeat=3):
+                coeff = u[i][j][h]
+                assert (coeff - ident[i][j][h]) % m == 0
+                assert (coeff - w[i][j][h]) % local_modulus == 0
+        if r == 5:
+            # The Picard class has order five. The unit need not.
+            # z -> 3 mod 11 respects 1+z+...+z^4 = 0 on the corner.
+            assert d % 11 == 6 and sum(3**h for h in k) % 11 == 0
+            forward = quotient_product(terms, d)
+            reduced = [[sum(c*3**h for h, c in enumerate(entry)) % 11
+                        for entry in row] for row in forward]
+            assert mp([reduced]*5)[0][0] % 11 == 8
+        print(f"CRT precision {a}, r={r}: residues, 24 quotient factors, "
+              "inverse and both congruences OK")
+
+
 def main():
     check_field()
     check_group()
@@ -537,8 +669,10 @@ def main():
     check_twists()
     check_local()
     check_comparison()
+    check_nonlinear()
     check_trivial()
     check_factorization()
+    check_precision_150()
     print("PASS: finite checks only. See main.tex for the algebraic proofs.")
 
 

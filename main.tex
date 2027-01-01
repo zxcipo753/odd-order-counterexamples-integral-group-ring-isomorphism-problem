@@ -7,9 +7,9 @@
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \hypersetup{
-  pdftitle={Non-isomorphic finite groups of odd order with isomorphic integral group rings},
+  pdftitle={Five groups of odd order and a central Picard class of their common integral group ring},
   pdfauthor={Qian Peng and Peiwei Wu},
-  pdfsubject={The isomorphism problem for integral group rings}
+  pdfsubject={Classification of linear twists, uniform denominators and central Picard torsion}
 }
 \allowdisplaybreaks[1]
 \setlength{\emergencystretch}{1.5em}
@@ -32,7 +32,6 @@
 \newcommand{\calA}{\mathcal{A}}
 \newcommand{\calF}{\mathcal{F}}
 \newcommand{\avg}[1]{\widehat{#1}}
-\newcommand{\ISO}{\mathrm{ISO}_{\mathrm{odd}}}
 \DeclareMathOperator{\Ad}{Ad}
 \DeclareMathOperator{\Aut}{Aut}
 \DeclareMathOperator{\End}{End}
@@ -43,8 +42,8 @@
 \DeclareMathOperator{\diag}{diag}
 \DeclareMathOperator{\id}{id}
 
-\title{Non-isomorphic finite groups of odd order\\
-       with isomorphic integral group rings}
+\title{Five groups of odd order and a central Picard class\\
+       of their common integral group ring}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{January 1, 2027}
 
@@ -52,20 +51,46 @@
 \maketitle
 
 \begin{abstract}
-We construct non-isomorphic groups \(G,H\) of odd order
-\(5^{11}\cdot149^{150}\cdot199^{150}\) and an augmentation-preserving
-isomorphism \(\Z H\longrightarrow\Z G\). An alternating form on
-\(\F_{25}\) classifies the groups in a family of linear twists. Its five
-values give five pairwise non-isomorphic groups with the same integral
-group ring. We compare two localized isomorphisms by a rational unit of
-fifth power one and factor it into elements \(1+n_j\) with \(n_j^2=0\).
-The Chinese remainder theorem then gives the integral isomorphism by a
-single substitution \(1+n_j\mapsto 1+d_a n_j\), without Jacobinski
-cancellation. A second choice of the residue classes gives an explicit
-element of order five in the central Picard group of \(\Z G\).
+An alternating form on \(\F_{25}\) classifies all \(625\) linear twists
+in a family of groups of order \(5^{11}\cdot149^{150}\cdot199^{150}\).
+The five isomorphism types have a common integral group ring \(\Z G\).
+Diego García-Lucas gave the first public odd-order counterexamples in his
+\href{https://github.com/diegog-l/oddiso}{preprint of 5 December 2026}.
+His Theorem~A gives an infinite collection of two-prime families,
+one for each pair of distinct odd primes. His Lemmas~2.3--2.4 give
+the single-scalar elementary approximation used here.
+For our three-prime family we compare two localized isomorphisms
+explicitly, correcting a central commutator when the stabilizer lines
+coincide. A uniform denominator bound for arbitrary words in the
+square-zero terms makes precision \(150\) sufficient for integral
+descent. Changing the distinguished prime gives an explicit class of
+exact order five in \(\Picent(\Z G)\). A standalone deterministic
+program checks selected identities by exact arithmetic.
 \end{abstract}
 
-\section{The odd-order isomorphism problem}\label{sec:intro}
+\section{Five isomorphism types and a common ring}\label{sec:intro}
+
+We study how a linear twist of one of two quotient actions changes a
+semidirect product. A single alternating form detects exactly when two
+twists give isomorphic groups. We construct integral ring isomorphisms
+across all five fibers and use the same comparison to exhibit torsion
+in the central Picard group.
+
+The first public odd-order counterexamples to the integral group ring
+isomorphism problem are due to Diego García-Lucas. His
+\href{https://github.com/diegog-l/oddiso}{preprint dated 5 December 2026}
+gives, for every pair of distinct odd primes \(p,q\), a family of \(p\)
+pairwise non-isomorphic, directly indecomposable groups of order
+\(p^a q^b\) with isomorphic integral group rings~\cite[Theorem~A]{GarciaLucas}.%
+\footnote{The \href{https://doi.org/10.5281/zenodo.25859618}{original
+release of this paper (v1.0.0)} omitted this preprint. Version 1.0.1
+corrects the omission.}
+These families already include sets of five. For \(p=5\) and either
+\(q=149\) or \(q=199\), the order in that theorem is \(5^{14}q^{160}\),
+since \(q\equiv-1\pmod{25}\). García-Lucas also gives the elementary
+approximation with a single Chinese remainder scalar and the
+factorization used to apply it~\cite[Lemmas~2.3--2.4]{GarciaLucas}.
+We give a self-contained proof for the following three-prime family.
 
 \begin{mainthm}\label{thm:main}
 There are explicit finite groups \(G,H\) of odd order with
@@ -84,20 +109,23 @@ Sections~\ref{sec:base} and~\ref{sec:factors}, indexed by
        G_F\simeq G_{F'}\quad\Longleftrightarrow\quad
        \partial F=\partial F'.
 \]
-The five groups \(G_{af}\), \(a\in k\), represent the five distinct
+The five groups \(G_{tf}\), \(t\in k\), represent the five distinct
 isomorphism types. In particular \(G=G_0\) and \(H=G_f\) are non-isomorphic.
-\item For every \(F\) there is an augmentation-preserving isomorphism
+\item Take any integer \(a\ge150\). For every \(F\) there is an
+augmentation-preserving isomorphism
 \[
   \Phi_F\colon\Z G_F\xrightarrow{\ \sim\ }\Z G,\qquad
   h\longmapsto u_a\calF_B(h)u_a^{-1},\qquad
   u_a=\prod_j(1+d_a n_j).
 \]
-Here \(a\) denotes a positive integer precision. The map \(\calF_B\)
-is defined over \(\Z[1/199]\), the \(n_j\in\Q G\)
-are square-zero elements, and \(d_a\) is \(1\) modulo \(199^a\) and
-\(0\) modulo \(5^a\) and \(149^a\). One may take \(a=150\).
-\item For \(F=f\) and \(a=150\), take \(d_a\) equal to \(1\) modulo \(5^a\)
-and \(0\) modulo \(149^a\) and \(199^a\). The regular bimodule with
+The map \(\calF_B\) is defined over \(\Z[1/199]\), the \(n_j\in\Q G\)
+are square-zero elements, and \(d_a=d_a(199)\) is the least nonnegative
+integer congruent to \(1\) modulo \(199^a\) and \(0\) modulo \(5^a\)
+and \(149^a\). The precision bound is sufficient, with no claim of
+minimality.
+\item For \(F=f\) and \(a=150\), take \(d_a=d_a(5)\) to be the least
+nonnegative integer congruent to \(1\) modulo \(5^a\) and \(0\)
+modulo \(149^a\) and \(199^a\). The regular bimodule with
 right action twisted by \(\Ad(u_a)\) represents an element of exact
 order five in \(\Picent(\Z G)\). It remains nontrivial over \(\Z_5\)
 and becomes trivial over \(\Z_p\) at every other prime \(p\).
@@ -105,16 +133,19 @@ and becomes trivial over \(\Z_p\) at every other prime \(p\).
 \end{mainthm}
 
 Here \(\Z_p\) denotes the \(p\)-adic integers. Augmentation sends
-\(\sum_{s} a_s s\) to \(\sum_s a_s\). Thus \(\Phi_f(H)\) is a subgroup
-of the units of augmentation one in \(\Z G\) and is a \(\Z\)-basis of
-the ring. This answers negatively the question \(\ISO\) of whether a
-finite group of odd order is determined by its integral group ring.
+\(\sum_s a_s s\) to \(\sum_s a_s\). A \emph{normalized group basis}
+is a subgroup of the units of augmentation one that is a basis over the
+coefficient ring. Thus \(\Phi_f(H)\) is a normalized group basis of
+\(\Z G\). In fact any integral group ring isomorphism with source
+group of odd order preserves augmentation. Its composite with the
+target augmentation sends each group element to \(1\), since
+\(\Z^\times=\{\pm1\}\).
 
 \subsection{Background}
 Higman raised the isomorphism question in his 1940 thesis~\cite{HigmanThesis}.
 His description of torsion units for finite
 abelian groups gives a positive answer in that case~\cite{Higman}.
-Roggenkamp and Scott proved conjugacy of group bases for the \(p\)-adic
+Roggenkamp and Scott proved conjugacy of normalized group bases for the \(p\)-adic
 group ring of a finite \(p\)-group~\cite{RS}. Their work also settled
 the integral problem for finite nilpotent groups~\cite{RSnil}.
 In 2001 Hertweck published counterexamples of order
@@ -123,22 +154,35 @@ His construction used a subgroup \(J\) and a unit of \(\Z J\)
 normalizing \(J\) and inducing an outer automorphism of \(J\).
 
 For groups of odd order the normalizer theorem of Jackowski and
-Marciniak~\cite{JM} rules out this step. We give the short odd-order
-argument in Section~\ref{sec:normalizer}. The odd-order problem
-remained open for the quarter-century following Hertweck's paper.
-Margolis and del R\'{\i}o state it explicitly as Problem~1(a) in~\cite{MdR}.
-In Theorem~\ref{thm:main} the two normal subgroups of coprime orders
-allow two different changes of group basis.
+Marciniak~\cite[Theorem~3.6]{JM} rules out this step. We give the
+odd-order argument in Section~\ref{sec:normalizer}. Margolis and
+del R\'{\i}o recorded the odd-order question in their 2019
+survey~\cite[Problem~1, first item, p.~14]{MdR}.
+
+Hertweck's 2004 treatment gives a closer precedent.
+Over a semilocal Dedekind ring he combines augmentation-preserving
+local isomorphisms which agree up to inner automorphisms over the
+fraction field~\cite[Proposition~1.6]{Hertweck2004}. His
+Theorem~3.1 gives non-isomorphic groups of order \(2^{20}17^{28}\)
+with isomorphic group rings over the semilocalization of \(\Z\) at
+\(\{2,17\}\). For an arbitrary prime \(p\), his Example~4.1 constructs
+a class-preserving automorphism of a quotient of a \(p\)-group which
+lifts modulo selected central subgroups but fails to lift to the group.
+Remark~4.2 proposes combining this obstruction with a class-two
+\(q\)-group and controlling the inertia groups of rational central
+idempotents~\cite{Hertweck2004}.
 
 \subsection{How the obstruction disappears in the ring}
 There is a common Sylow \(5\)-subgroup \(P\) with a two-dimensional
 quotient \(X=E^+\). The actions of \(P\) on the other two Sylow
 subgroups \(A,B\) factor through two copies of a group \(Q\). A
-translation by \(F\) in the second copy changes the group. The last
+translation by \(F\) twists the second action. The last
 nonzero term of the lower central series of \(P\) imposes a symmetry
 condition on the difference of two translations. The commutators in
 \(A\) and \(B\) ensure that a change of generators cannot erase the
-alternating part of this difference.
+alternating part of this difference. Each action alone would allow all
+twists to be absorbed. The restriction comes from having to realize
+both changes by the same automorphism of \(P\).
 
 In the group algebra, a fifth-power relation restricts the images in
 \(X\) of stabilizers of certain central idempotents to lines or zero.
@@ -148,8 +192,11 @@ inversion of only one prime. To compare them we must correct a central
 commutator when the two lines coincide. A permutation of explicit
 matrix units supplies the correction. After transport around each
 orbit, the product of the diagonal entries is exactly one. This is
-what permits factorization inside \(\Q G\) and elementary integral
-descent. In particular the proof requires no cancellation theorem.
+what permits factorization inside \(\Q G\). The bound in
+Proposition~\ref{prop:denom} applies to every word in the resulting
+\(n_j\), independently of length or order. It gives an explicit
+rank-one generator for the comparison lattice over \(\Z G\) in
+Section~\ref{sec:crt}.
 
 We use \([s,t]=sts^{-1}t^{-1}\) and \(\Ad(s)(t)=sts^{-1}\).
 Actions are on the left, with the rightmost map applied first.
@@ -377,6 +424,19 @@ when referring to the action of \(Q\) on its designated factor.
 
 \section{Classification of the twists}\label{sec:classify}
 
+Hertweck's pullback criterion~\cite[Lemma~16.14]{Hertweck2004}
+describes the obstruction for a single twist. Suppose a pullback
+of two surjections onto a common quotient has the property that
+every surjection from it to either factor has the same kernel as
+the corresponding projection. Twisting the first map by \(\sigma\)
+preserves the isomorphism type precisely when automorphisms of
+the two factors induce automorphisms \(\ell_1,\ell_2\) on the quotient with
+\(\sigma\ell_1=\ell_2\) in our left-action convention.
+García-Lucas applies this principle to one normal \(q\)-group
+in~\cite[Section~5]{GarciaLucas}. Here each \(C_{\ell_i}\rtimes P\)
+is a pullback of \(C_{\ell_i}\rtimes Q\to Q\) along \(\pi_A\) or
+\(\tau_F\pi_B\), respectively. We analyze the two actions together.
+
 Put \(U=F'-F\). We first lift a self-adjoint \(U\), then show that every
 group isomorphism imposes exactly this symmetry.
 
@@ -419,6 +479,10 @@ Conjugation by \(\varphi|_A,\varphi|_B\) on the two copies of
            \beta_A,\qquad \tau_{F'}\beta_B\tau_F^{-1}.
 \end{equation}
 We call such an automorphism of \(Q\) \emph{realized} on \(C_\ell\).
+The two tests in~\eqref{eq:realize} are coupled. Both \(\beta_A\)
+and \(\beta_B\) must come from a single \(\gamma\), which also acts
+on the intersection of the kernels. Comparing the last commutator
+in this intersection will force the symmetry in~\eqref{eq:link}.
 
 \begin{lemma}\label{lem:sign}
 The map of \(X\) induced by \(\gamma\) is \(T=\epsilon\id_X\) for
@@ -595,8 +659,12 @@ domain and a one-dimensional target. It is onto by~\eqref{eq:test-f}. Each fiber
 
 \section{Central idempotents and stabilizers}\label{sec:idem}
 
-Fix an arbitrary \(F\) for the ring construction. We give the
-idempotents directly from the commutator in~\eqref{eq:C}. This
+Fix an arbitrary \(F\) for the ring construction. The inertia groups
+in Hertweck's program~\cite[Remark~4.2]{Hertweck2004} enter here
+through the stabilizers of rational idempotents on each factor.
+The fifth-power relation bounds their images in \(X\), so that
+we can choose a multiplier separately on each proper image.
+We give the idempotents directly from the commutator in~\eqref{eq:C}. This
 also gives a formula for a unit needed when two stabilizers project
 onto the same line. No character table is required.
 
@@ -774,9 +842,11 @@ since all other summands have augmentation zero. Finally each
 blocks proves the last assertion.
 \end{proof}
 
-Every prime admits an integral identification by at least one of
-these formulas. Passing to the integers requires a comparison on the
-whole rational algebra. We will prove
+Thus \(\calF_B\) is available at every prime except possibly \(199\),
+where \(\calF_A\) is available. At \(5\) both are available. Rational
+compatibility is the hypothesis in Hertweck's semilocal gluing
+result~\cite[Proposition~1.6]{Hertweck2004}. For descent to \(\Z\)
+we will prove the more precise comparison
 \begin{equation}\label{eq:compare}
  \calF_A=\Ad(w)\calF_B,\qquad w^5=1,\qquad
  w=\prod_{j=1}^{b}(1+n_j),\qquad n_j^2=0
@@ -902,6 +972,16 @@ and introduces no additional denominator. This proves all assertions.
 
 \section{Comparison on pairs of orbits}\label{sec:pairs}
 
+In the first public odd-order counterexamples, Diego García-Lucas compares
+the actions for a single normal \(q\)-group using a cyclic grading
+and a central unit. His \href{https://github.com/diegog-l/oddiso}{preprint
+of 5 December 2026} treats every pair of distinct odd primes and uses
+elementary factorization and single-scalar
+approximation~\cite[Theorem~A and Lemmas~2.3--2.4]{GarciaLucas}.
+Here the two partitions come from different normal factors. To obtain
+the diagonal product needed for factorization we first have to
+intertwine the actions on their common stabilizer.
+
 Fix an orbit sum for each factor, at least one nontrivial, with
 associated spaces \(L_A,L_B\). The finer products
 \[
@@ -1002,6 +1082,29 @@ Formula~\eqref{eq:orth} gives \(k_0=2\omega\). For these linear
 characters \(v_{-k_0}\) is the identity of the \(B\)-summand.
 For nonzero \(\phi\) the permutation in~\eqref{eq:perm} supplies
 the necessary action.
+\end{example}
+
+\begin{example}[A nonlinear character]\label{ex:nonlinear}
+In each factor take \(\phi(y)=\operatorname{Tr}_{K/\F_\ell}(y_0)\)
+for \(y=(y_u)_{u\in E}\in W\), and take \(\theta=0\).
+By~\eqref{eq:tensor} the pairing is
+\[
+ B_\phi(a,b)=\operatorname{Tr}_{K/\F_\ell}
+                   \left(\sum_{u\in E} a_u b_{-\lambda u/\mu}\right).
+\]
+The matching indices form a permutation and the field trace pairing
+is perfect. Hence \(R_\phi=0\) and \(m_\phi=\ell^{50}\).
+The common stabilizer line is \(J=\ker\tr(\nu\,\cdot)=k(1+\omega)\).
+For \(F=f\), \(x_0=1+\omega\) and \((u_0,v_0)=(1+J,0+J)\), we get
+\[
+ c_J=4+2\omega,\qquad \Delta=4+\omega,\qquad
+ \tr(x_0\Delta)=2,\qquad \tr(x_0^2)=1.
+\]
+Thus \(k_0=3+3\omega\). At \(-k_0\) the exponents in~\eqref{eq:rep}
+for \(\lambda,\mu,\nu\) are \(4,1,0\), respectively. The two input
+scalars are reciprocal. Multiplication by \(\zeta^4\) moves every
+nonzero element of \(\bar U\), so omitting \(v_{-k_0}\) would give
+the wrong action on coefficients.
 \end{example}
 
 \subsection{Transport and the diagonal product}
@@ -1119,8 +1222,11 @@ calculations are used in \(\calA\), every corner idempotent in this
 paragraph is multiplied by \(\avg N\).
 
 \subsection{From diagonal entries to square-zero factors}
-We record the matrix calculation, including the support of the
-factors. It applies also when the corner algebra is noncommutative.
+García-Lucas uses the six transvections in Whitehead's identity
+for cyclically permuted idempotents~\cite[Lemma~2.4]{GarciaLucas}.
+We record the calculation for the commuting entries of our orbits
+of sizes \(5\) and \(25\), keeping track of the support of each
+factor. It applies also when the corner algebra is noncommutative.
 
 \begin{lemma}\label{lem:matrix}
 Let \(R\) be a unital algebra, \(e\) an idempotent and
@@ -1179,16 +1285,18 @@ factorization in~\eqref{eq:compare}. The order of the factors within
 each two-by-two calculation is that of~\eqref{eq:elementary}.
 
 \subsection{A common denominator for all products}
-One can use an arbitrarily high CRT precision by clearing the
-finitely many denominators in~\eqref{eq:compare}. The following
-stronger bound makes the precision independent of the number of
-factors. Write \(\Lambda=\Z G\).
+The precision chosen in the proof of~\cite[Lemma~2.3]{GarciaLucas}
+depends on the number of elementary factors. In our family the
+supports in Lemma~\ref{lem:matrix} give one denominator for arbitrary
+words in the \(n_j\), including repetitions in any order.
+Write \(\Lambda=\Z G\).
 
 \begin{proposition}\label{prop:denom}
 The unital \(\Z\)-subalgebra \(\Omega\subseteq\calA\) generated by
 the \(n_j\) just constructed satisfies
 \[
-                  \Omega\subseteq |G|^{-1}\Lambda .
+       \Omega\subseteq (5^3|N|)^{-1}\Lambda
+                \subseteq |G|^{-1}\Lambda .
 \]
 \end{proposition}
 \begin{proof}
@@ -1232,9 +1340,25 @@ Inside \(\calA\) we have \(\Lambda=\bigcap_p\Lambda_{(p)}\), as
 is seen in the group basis. The same equality for units follows
 by applying it to an element and its inverse.
 
+Diego García-Lucas already used the single-scalar approximation
+\(1+n_j\mapsto1+d_a n_j\) in his
+\href{https://github.com/diegog-l/oddiso}{preprint of 5 December 2026}
+to obtain the first public odd-order counterexamples for every pair
+of distinct odd primes~\cite[Theorem~A and Lemmas~2.3--2.4]{GarciaLucas}.
+More precisely, take \(L=\calF_B(\Z G_F)\), \(\Gamma=\Z G\),
+\(p=199\) and \(W=w\). Proposition~\ref{prop:local}
+and~\eqref{eq:compare} give exactly the hypotheses of his Lemma~2.3,
+\[
+ L[1/p]=\Gamma[1/p],\qquad W L_{(p)} W^{-1}=\Gamma_{(p)} ,
+\]
+with \(W\) a product of elementary units. We prove the approximation
+here for both parts \textup{(2)} and \textup{(3)} of Theorem~\ref{thm:main}, using
+Proposition~\ref{prop:denom} to bound the precision for the product
+and its inverse simultaneously.
+
 \begin{lemma}\label{lem:crt}
 Take \(S=\{5,149,199\}\), an exceptional prime \(r\in S\), and
-\(a\ge150\). Let \(d_a=d_a(r)\) be the least nonnegative solution
+an integer \(a\ge150\). Let \(d_a=d_a(r)\) be the least nonnegative solution
 modulo \(\prod_{p\in S}p^a\) of
 \begin{equation}\label{eq:crt}
  d_a\equiv1\pmod{r^a},\qquad
@@ -1294,7 +1418,10 @@ is the required integral isomorphism.
 \end{proof}
 
 \subsection{The lattice measured by the comparison}
-For clarity, let \(w_p=1\) for \(p\ne199\) and \(w_{199}=w\).
+Hertweck's Proposition~1.6~\cite{Hertweck2004} gives compatible
+isomorphisms over semilocal bases. For the integral order here
+one can exhibit a generator over \(\Z G\) that works at all primes
+at once. Let \(w_p=1\) for \(p\ne199\) and \(w_{199}=w\).
 The rational left lattice determined by these local maps is
 \[
  I=\{y\in\calA:y\in\Lambda_{(p)}w_p\ \text{for every prime }p\}.
@@ -1313,9 +1440,10 @@ Then \(p_0n=n,\ np_0=0\), and direct multiplication gives
 \[
  \diag(1+n,1)=[I_2+E_{12}(p_0),\,I_2+E_{21}(n)].
 \]
-Thus \(\diag(w,1)\) is elementary. Formula~\eqref{eq:u} already
-gives a generator of \(I\) in rank one, so the argument never
-invokes Jacobinski cancellation.
+Thus \(\diag(w,1)\) is elementary. The single-scalar construction
+of~\cite[Lemma~2.3]{GarciaLucas}, with the uniform precision
+in~\eqref{eq:u}, gives the generator of \(I\) directly in rank one.
+This argument requires no appeal to Jacobinski cancellation.
 
 \subsection{Choices in the formulas}
 All the constructions are finite. To specify a single ordered
@@ -1341,8 +1469,11 @@ having to list the coefficients of a group basis.
 \subsection{The obstruction to a normalizing unit}\label{sec:normalizer}
 The two maps of Section~\ref{sec:local} serve different purposes.
 Neither requires a unit in \(\Z P\) inducing \(\alpha\) on \(P\).
-The following odd-order case of the normalizer theorem~\cite{JM}
-explains why such a requirement would fail.
+The following odd-order case of the normalizer theorem of Jackowski
+and Marciniak~\cite[Theorem~3.6]{JM} explains why such a requirement
+would fail. The first paragraph of the proof is Krempa's
+anti-involution argument for the innerness of the
+square~\cite[Theorem~3.2]{JM}, also recorded in~\cite[Lemma~17.1]{Hertweck2004}.
 
 \begin{proposition}\label{prop:normal}
 Let \(J\) be a finite group of odd order. A unit of \(\Z J\)
@@ -1386,9 +1517,15 @@ is equivalent to \(\beta(a)v=va\) for all \(a\). Thus its class is
 trivial exactly when \(\beta\) is inner by a unit of \(R\).
 
 For the rest of the proof set \(F=f\). The automorphism \(\alpha\)
-of \(P\) fixes the center of each group ring under consideration,
+of \(P\) fixes the center of each of the indicated group rings of \(P\),
 because a central element has coefficients constant on conjugacy
-classes. Hence it defines a central Picard class.
+classes. Hence it defines a central Picard class on the quotient.
+We construct the automorphism of \(\Z G\) separately below.
+
+Coleman's modular theorem~\cite[Theorem~1]{Coleman} concerns a field
+of characteristic \(p\). We give the orbit argument directly over the
+\(5\)-adic integers. For the history of the Ward--Coleman lemma over
+more general coefficient rings see~\cite[p.~138]{Hertweck2004}.
 
 \begin{lemma}\label{lem:baseclass}
 The class of \(\alpha\) has order five over \(\Z P\) and over
@@ -1458,27 +1595,36 @@ though the bimodule class is nontrivial. This distinguishes the
 Picard calculation from the lattice calculation of
 Section~\ref{sec:crt}.
 
+One can isolate the contribution of the quotient to~\eqref{eq:class}.
+Since \(|N|\) divides \(d_{150}(5)\), every scaled factor from a
+pair orbit and its inverse are integral by the pair-orbit bound in
+Proposition~\ref{prop:denom}. Their product induces an integral
+inner automorphism. Thus the scaled factors on the quotient summand
+alone, extended by the identity elsewhere, represent the same class.
+
 \section{Scope and finite checks}\label{sec:scope}
 
 \subsection{What the classification counts}
-The number five counts the group isomorphism types in~\eqref{eq:family}. The argument does not classify arbitrary group
-bases of \(\Z G\). Nor does it give a lower bound close to the
-order of the examples. Finding the least odd order of a counterexample,
-or reducing the construction to two distinct odd prime divisors,
-would require further arguments. For example, deleting either
-normal factor loses the obstruction. With \(B\) deleted the action
-is independent of \(F\), and with \(A\) deleted the map \(\alpha_F\)
-on the complement absorbs the twist. At prime-power order the
-integral isomorphism problem already has a positive answer by
-Roggenkamp and Scott~\cite{RS}. The nontrivial class on \(\Z_5 P\)
-is consistent with that theorem, since \(\alpha\) carries the group
-basis \(P\) to itself. The modular problem over a field of positive
-characteristic is a different question.
+The number five counts the group isomorphism types in~\eqref{eq:family}.
+The classification is confined to these twists. It gives neither a
+classification of all normalized group bases of \(\Z G\) nor a
+minimal order for odd-order counterexamples.
+
+García-Lucas already gives two-prime examples for every pair of
+distinct odd primes~\cite[Theorem~A]{GarciaLucas}. A reduction of
+\emph{this family} to two primes would require a different argument.
+Deleting \(B\) leaves an action independent of \(F\), while deleting
+\(A\) lets \(\alpha_F\) on the complement absorb the twist.
+At prime-power order, Roggenkamp and Scott's conjugacy theorem for
+normalized group bases over \(\Z_p\) gives a positive answer to
+the integral isomorphism problem~\cite{RS,RSnil}. The nontrivial
+class on \(\Z_5 P\) is consistent with that theorem, since
+\(\alpha\) carries the normalized group basis \(P\) to itself.
 
 \subsection{Reproducibility}
-The standalone program \texttt{verify.py} uses integer arithmetic and
-exact fractions. It encodes \(a+b\omega\) by \(a+5b\) for the standard
-representatives. It checks the carries in~\eqref{eq:carry}, the
+The standalone deterministic program \texttt{verify.py} uses integer
+arithmetic and exact fractions. It encodes \(a+b\omega\) by \(a+5b\)
+for the standard representatives. It checks the carries in~\eqref{eq:carry}, the
 operators on the nine basis directions of \(M\), the finite fields,
 the weights in~\eqref{eq:rep} and the complete basis tensor~\eqref{eq:tensor}. Some counts are recorded below.
 \begin{center}
@@ -1492,20 +1638,51 @@ Generator pairs in the last commutator test & \(31\,250\)\\
 Pairs \((c,h)\) tested against the commutator tensor & \(15\,625\)\\
 Linear maps \(h\) satisfying~\eqref{eq:trace-test} & \(25\)\\
 Sizes of the five fibers of \(\partial\) & \(125\) each\\
-Simultaneous orbits and pairs of indices & \(159,\ 3\,135\)\\
-Translation identities and nonzero line corrections & \(78\,375,\ 24\)\\
-Central projectors and subprojectors for \(\Q P\) & \(7,\ 30\)\\
+Central projectors and subprojectors for \(\Q P\) at \(F=f\) & \(7,\ 30\)\\
 \bottomrule
 \end{tabular}
 \end{center}
-The first counts refer to necessary conditions on linear data.
-They do not count group isomorphisms. The orbit checks include all
-pairs of permitted subspaces except \((X,X)\), whether or not they
-occur for the Fourier labels. The program retains the \(D\)-coordinate
-and records the separate correction by its action label, using the
-fifth-power identity proved in Proposition~\ref{prop:correction}.
-It checks the projectors by integer convolution and tests the
-elementary matrix and approximation formulas in small matrices.
+The counts of linear data concern necessary conditions for an
+isomorphism. They do not count isomorphisms. The program also checks the five distinct values
+\(0,2,4,1,3\) of \(\partial(tf)(1,\omega)\) for \(t=0,1,2,3,4\).
+
+The local and simultaneous orbit checks use \(F=f\). For \(\phi=0\),
+\(L\) is the intersection of the kernels of \(\tr(\rho\,\cdot)\)
+for the inputs \(\rho=\lambda,\mu\) on which \(\theta\) is nonzero,
+by~\eqref{eq:rep}. For \(\phi\ne0\) a line requires \(\theta=0\)
+and is exactly \(\ker\tr(\nu\,\cdot)\) by Section~\ref{sec:unit}.
+Thus precisely three of the six lines occur. Both tests include \(0\)
+and \(X\), using one grid per ordered subspace pair except \((X,X)\).
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Lines tested for \(F=f\) & Orbits & Cells & Transports & Corrections\\
+\midrule
+All six lines & \(159\) & \(3\,135\) & \(78\,375\) & \(24\)\\
+Three realizable lines & \(84\) & \(1\,680\) & \(42\,000\) & \(12\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts omit Fourier multiplicities. On a common line \(J=kx_0\)
+let \(b\) lift the difference of the two indices. Then
+\(\tr(x_0\Delta)=-\partial f(x_0,b)\) by~\eqref{eq:d}. The form is
+nonzero by~\eqref{eq:test-f}, so exactly the four nonzero differences
+in \(X/J\) require correction. The program retains the \(D\)-coordinate
+and tracks \(v_{-k_0}\) by its action label, using the fifth-power
+identity proved in Proposition~\ref{prop:correction}. Separately it
+checks the matching indices and the trace pairing of
+Example~\ref{ex:nonlinear}, testing the four nonidentity scalar actions
+on every element of each coefficient field against both basis vectors.
+
+The program checks the quotient projectors by integer convolution.
+At precision \(150\) it computes \(d_{150}(199)\) and \(d_{150}(5)\)
+and tests all three residues for each. For a five-entry block
+of~\eqref{eq:small} it multiplies the \(24\) scaled transvections and
+the reversed inverse over the integral group ring of a cyclic group
+of order five, before sending its generator to \(ze_0\). It checks
+both inverse products and the congruences to the identity away from
+the distinguished prime in \(S\) and to the prescribed diagonal and
+its inverse at that prime.
 It does not construct the full group rings, enumerate all Fourier
 terms, or print the coefficients of the final integral basis.
 The proof of Theorem~\ref{thm:main} is independent of the program.
@@ -1521,13 +1698,26 @@ Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical 
 
 \bibitem{Coleman}
 D.~B. Coleman,
-On the modular group ring of a \(p\)-group,
+\href{https://doi.org/10.2307/2034735}{On the modular group ring of a \(p\)-group},
 \emph{Proc. Amer. Math. Soc.} \textbf{15} (1964), 511--514.
+
+\bibitem{GarciaLucas}
+Diego García-Lucas,
+\href{https://github.com/diegog-l/oddiso/blob/c7a48a90b12910bffead870e2003bd22c2c8e316/odd_iso_family.tex}{\emph{Infinite families of odd-order groups with isomorphic integral group rings}},
+preprint dated 5 December 2026, \texttt{odd\_iso\_family.tex},
+\url{https://github.com/diegog-l/oddiso}.
+The associated formalization was
+\href{https://data.palomar-registry.org/entries/PALOMAR-2026-12-09-000028-v1.json}{registered in Palomar on 9 December 2026}.
 
 \bibitem{Hertweck}
 M. Hertweck,
 \href{https://doi.org/10.2307/3062112}{A counterexample to the isomorphism problem for integral group rings},
 \emph{Ann.\ of Math.} (2) \textbf{154} (2001), 115--138.
+
+\bibitem{Hertweck2004}
+M. Hertweck,
+\href{https://doi.org/10.18419/opus-4717}{\emph{Contributions to the integral representation theory of groups}},
+Habilitationsschrift, Universit\"at Stuttgart, 2004.
 
 \bibitem{HigmanThesis}
 G. Higman,
@@ -1546,7 +1736,7 @@ S. Jackowski and Z. Marciniak,
 
 \bibitem{MdR}
 L. Margolis and \'A. del R\'{\i}o,
-\href{https://www.advgrouptheory.com/journal/public.php?volume=8}{Finite subgroups of group rings: a survey},
+\href{https://doi.org/10.32037/AGTA-2019-009}{Finite subgroups of group rings: a survey},
 \emph{Adv. Group Theory Appl.} \textbf{8} (2019), 1--37.
 
 \bibitem{RS}
