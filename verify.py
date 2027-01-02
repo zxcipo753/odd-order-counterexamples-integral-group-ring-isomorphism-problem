@@ -5,7 +5,7 @@ F_25 is encoded as a+5*b for a+b*omega. Coefficients of M have the order
 Y_A, Y_B, Z_A, Z_B, D. The checks use reductions proved in the text. They
 do not enumerate the full groups or prove integral descent. The orbit
 and quotient checks use F=f. See main.tex for the comparison with Diego
-García-Lucas, odd_iso_family.tex (5 December 2026), Lemmas 2.3-2.4,
+Garc\u00eda-Lucas, odd_iso_family.tex (5 December 2026), Lemmas 2.3-2.4,
 https://github.com/diegog-l/oddiso.
 """
 from itertools import product

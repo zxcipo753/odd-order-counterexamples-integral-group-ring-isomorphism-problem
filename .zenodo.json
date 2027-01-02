@@ -1,9 +1,12 @@
 {
   "title": "Five groups of odd order and a central Picard class of their common integral group ring",
-  "description": "First released on 2027-01-01 (v1.0.0 DOI: 10.5281/zenodo.25859618). Version 1.0.1 added full attribution to Diego García-Lucas (5 December 2026) for the odd-order counterexamples and elementary approximation method, and reframed the manuscript around its independent five-group classification and explicit central Picard class. Version 1.0.2 adds the accompanying Lean 4 formalization archive covering all sixteen numbered results of the manuscript (Theorem A, eleven lemmas, and four propositions; Examples 8.2–8.3 and unnumbered discussion remain outside the formalization).<p>Diego García-Lucas gave the first public odd-order counterexamples in <a href=\"https://github.com/diegog-l/oddiso\">Infinite families of odd-order groups with isomorphic integral group rings</a>. Theorem A gives p pairwise non-isomorphic groups with isomorphic integral group rings for every pair of distinct odd primes p and q. Lemmas 2.3–2.4 give the single-scalar approximation and elementary factorization.</p><p>For the three-prime family of order 5<sup>11</sup> · 149<sup>150</sup> · 199<sup>150</sup>, an alternating form classifies all 625 linear twists into five isomorphism types of 125 twists each. We compare the two quotient actions and their localized ring maps, correcting a central commutator when stabilizer lines coincide. A uniform denominator bound for arbitrary words in the square-zero terms gives explicit augmentation-preserving integral isomorphisms at precision 150.</p><p>Changing the distinguished prime to 5 gives an explicit class of exact order five in the central Picard group of the common ring. The release includes a self-contained proof, an accompanying MIT-licensed Lean 4 formalization archive of the sixteen numbered results, and a standalone deterministic Python verifier for selected finite identities using exact arithmetic.</p>",
-  "upload_type": "software",
-  "version": "1.0.2",
+  "description": "<p>First released on 2027-01-01 as version 1.0.0 (DOI: 10.5281/zenodo.25859618, originally titled <em>Non-isomorphic finite groups of odd order with isomorphic integral group rings</em>). Version 1.0.1 (DOI: 10.5281/zenodo.25860674) added full attribution to Diego García-Lucas (5 December 2026) for the first public odd-order counterexamples and elementary approximation method, and reframed the manuscript around its independent five-group classification and explicit central Picard class. Version 1.0.2 (GitHub only) introduced the accompanying Lean 4 formalization archive covering the sixteen numbered results of the manuscript (Theorem A, eleven lemmas, and four propositions; Examples 8.2–8.3 and unnumbered remarks remain outside the formalization). Version 1.0.3 (2027-01-02) is the first Zenodo release to include the Lean 4 archive and clarifies the exposition of the classification, integral descent, and central Picard construction without changing the mathematical statements.</p><p>An alternating form separates 625 linear twists of groups of order 5<sup>11</sup> · 149<sup>150</sup> · 199<sup>150</sup> into five isomorphism types, each represented by 125 twists. The five groups share the same augmented integral group ring.</p><p>Diego García-Lucas constructed two-prime families with isomorphic integral group rings in <a href=\"https://github.com/diegog-l/oddiso\">Infinite families of odd-order groups with isomorphic integral group rings</a> (5 December 2026). We adapt his elementary approximation (Lemmas 2.3–2.4) to two normal factors. Comparing the localized maps requires a correction when the stabilizers project onto the same line. A uniform denominator bound for arbitrary products makes precision 150 sufficient for integral descent.</p><p>Changing the distinguished prime from 199 to 5 produces a class of exact order five in the central Picard group. This class remains nontrivial over the 5-adic integers and becomes trivial at every other prime. The accompanying Lean 4 archive formalizes the sixteen numbered results, and verify.py checks selected finite identities by exact arithmetic.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.3",
   "publication_date": "2027-01-01",
+  "access_right": "open",
+  "language": "eng",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,6 +17,14 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "notes": "Qian Peng is the sole corresponding author (qianpeng@student.unimelb.edu.au).",
   "license": "cc-by-4.0",
   "keywords": [
     "integral group rings",
@@ -30,8 +41,9 @@
     },
     {
       "identifier": "https://github.com/zxcipo753/odd-order-counterexamples-integral-group-ring-isomorphism-problem",
-      "relation": "isSupplementTo",
-      "scheme": "url"
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
     },
     {
       "identifier": "https://github.com/diegog-l/oddiso/blob/c7a48a90b12910bffead870e2003bd22c2c8e316/odd_iso_family.tex",

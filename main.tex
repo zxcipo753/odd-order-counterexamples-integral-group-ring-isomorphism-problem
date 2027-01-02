@@ -11,9 +11,12 @@
   pdfauthor={Qian Peng and Peiwei Wu},
   pdfsubject={Classification of linear twists, uniform denominators and central Picard torsion}
 }
-\allowdisplaybreaks[1]
 \setlength{\emergencystretch}{1.5em}
-\raggedbottom{}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\postdisplaypenalty=10000
+\raggedbottom
 \frenchspacing
 \numberwithin{equation}{section}
 \newtheorem{mainthm}{Theorem}
@@ -54,43 +57,38 @@
 An alternating form on \(\F_{25}\) classifies all \(625\) linear twists
 in a family of groups of order \(5^{11}\cdot149^{150}\cdot199^{150}\).
 The five isomorphism types have a common integral group ring \(\Z G\).
-Diego García-Lucas gave the first public odd-order counterexamples in his
-\href{https://github.com/diegog-l/oddiso}{preprint of 5 December 2026}.
-His Theorem~A gives an infinite collection of two-prime families,
-one for each pair of distinct odd primes. His Lemmas~2.3--2.4 give
-the single-scalar elementary approximation used here.
-For our three-prime family we compare two localized isomorphisms
-explicitly, correcting a central commutator when the stabilizer lines
-coincide. A uniform denominator bound for arbitrary words in the
-square-zero terms makes precision \(150\) sufficient for integral
-descent. Changing the distinguished prime gives an explicit class of
-exact order five in \(\Picent(\Z G)\). A standalone deterministic
-program checks selected identities by exact arithmetic.
+We adapt the elementary approximation of Garc\'{\i}a-Lucas to two
+normal factors. To compare the two localized isomorphisms, we correct
+a central commutator where the stabilizers project onto the same line.
+A common denominator for all products of the square-zero terms makes
+precision \(150\) sufficient for integral descent. Changing the
+distinguished prime in the same construction gives a class of exact
+order five in \(\Picent(\Z G)\).
 \end{abstract}
 
 \section{Five isomorphism types and a common ring}\label{sec:intro}
 
-We study how a linear twist of one of two quotient actions changes a
-semidirect product. A single alternating form detects exactly when two
-twists give isomorphic groups. We construct integral ring isomorphisms
-across all five fibers and use the same comparison to exhibit torsion
-in the central Picard group.
+When two actions define a semidirect product, a change of generators
+that absorbs a twist in one action may disturb the other. We study a
+family in which a single alternating form measures this obstruction.
+It distinguishes five isomorphism types of groups. We show how the
+obstruction disappears in the integral group ring and how the same
+construction produces torsion in its central Picard group.
 
-The first public odd-order counterexamples to the integral group ring
-isomorphism problem are due to Diego García-Lucas. His
-\href{https://github.com/diegog-l/oddiso}{preprint dated 5 December 2026}
-gives, for every pair of distinct odd primes \(p,q\), a family of \(p\)
-pairwise non-isomorphic, directly indecomposable groups of order
-\(p^a q^b\) with isomorphic integral group rings~\cite[Theorem~A]{GarciaLucas}.%
-\footnote{The \href{https://doi.org/10.5281/zenodo.25859618}{original
-release of this paper (v1.0.0)} omitted this preprint. Version 1.0.1
-corrects the omission.}
+Diego Garc\'{\i}a-Lucas constructed odd-order counterexamples to the
+integral group ring isomorphism problem. For every pair of distinct
+odd primes \(p,q\), he obtained \(p\) pairwise non-isomorphic,
+directly indecomposable groups of order \(p^a q^b\) with isomorphic
+integral group rings~\cite[Theorem~A]{GarciaLucas}.
 These families already include sets of five. For \(p=5\) and either
-\(q=149\) or \(q=199\), the order in that theorem is \(5^{14}q^{160}\),
-since \(q\equiv-1\pmod{25}\). García-Lucas also gives the elementary
-approximation with a single Chinese remainder scalar and the
-factorization used to apply it~\cite[Lemmas~2.3--2.4]{GarciaLucas}.
-We give a self-contained proof for the following three-prime family.
+\(q=149\) or \(q=199\), his formula gives order \(5^{14}q^{160}\),
+since the congruence \(q\equiv-1\pmod{25}\) gives multiplicative
+order two.
+We use his method of scaling all the elementary factors by a single
+Chinese remainder scalar~\cite[Lemmas~2.3--2.4]{GarciaLucas}.
+Our three-prime family admits a classification of all the linear
+twists and a precision bound independent of the number of factors.
+We give a self-contained proof.
 
 \begin{mainthm}\label{thm:main}
 There are explicit finite groups \(G,H\) of odd order with
@@ -142,26 +140,28 @@ target augmentation sends each group element to \(1\), since
 \(\Z^\times=\{\pm1\}\).
 
 \subsection{Background}
-Higman raised the isomorphism question in his 1940 thesis~\cite{HigmanThesis}.
-His description of torsion units for finite
-abelian groups gives a positive answer in that case~\cite{Higman}.
-Roggenkamp and Scott proved conjugacy of normalized group bases for the \(p\)-adic
-group ring of a finite \(p\)-group~\cite{RS}. Their work also settled
-the integral problem for finite nilpotent groups~\cite{RSnil}.
-In 2001 Hertweck published counterexamples of order
-\(2^{21}\cdot97^{28}\) in the \emph{Annals of Mathematics}~\cite[Theorem~B]{Hertweck}.
-His construction used a subgroup \(J\) and a unit of \(\Z J\)
-normalizing \(J\) and inducing an outer automorphism of \(J\).
+Higman asked whether non-isomorphic groups could have isomorphic
+integral group rings~\cite[p.~20]{HigmanThesis}. For finite abelian
+groups his description of torsion units recovers the group from its
+ring~\cite[Theorem~3, p.~237]{Higman}. Roggenkamp and Scott proved
+conjugacy of normalized group bases in the \(p\)-adic group ring of
+a finite \(p\)-group~\cite{RS}. Their announcement states both
+this result and the positive answer to the integral problem for
+finite nilpotent groups~\cite[Theorems~1.3 and~1.5]{RSnil}.
+Hertweck's counterexamples of order
+\(2^{21}\cdot97^{28}\)~\cite[Theorem~B]{Hertweck} rely on a
+subgroup \(J\) and a unit of \(\Z J\) normalizing \(J\) and
+inducing an outer automorphism of \(J\).
 
-For groups of odd order the normalizer theorem of Jackowski and
-Marciniak~\cite[Theorem~3.6]{JM} rules out this step. We give the
-odd-order argument in Section~\ref{sec:normalizer}. Margolis and
-del R\'{\i}o recorded the odd-order question in their 2019
-survey~\cite[Problem~1, first item, p.~14]{MdR}.
+For groups of odd order, Jackowski and Marciniak's normalizer
+theorem~\cite[Theorems~3.4 and~3.6]{JM} rules out this step.
+We give the odd-order argument in Section~\ref{sec:normalizer}.
+Margolis and del R\'{\i}o singled out the odd-order case of the
+isomorphism problem in their survey~\cite[Problem~1(1), p.~14]{MdR}.
 
-Hertweck's 2004 treatment gives a closer precedent.
+Hertweck's later analysis suggests a way around this obstruction.
 Over a semilocal Dedekind ring he combines augmentation-preserving
-local isomorphisms which agree up to inner automorphisms over the
+local isomorphisms that agree up to inner automorphisms over the
 fraction field~\cite[Proposition~1.6]{Hertweck2004}. His
 Theorem~3.1 gives non-isomorphic groups of order \(2^{20}17^{28}\)
 with isomorphic group rings over the semilocalization of \(\Z\) at
@@ -189,14 +189,14 @@ In the group algebra, a fifth-power relation restricts the images in
 On a line any \(F\) agrees with a multiplication \(x\mapsto cx\).
 This gives two isomorphisms \(\calF_A,\calF_B\), each requiring the
 inversion of only one prime. To compare them we must correct a central
-commutator when the two lines coincide. A permutation of explicit
-matrix units supplies the correction. After transport around each
-orbit, the product of the diagonal entries is exactly one. This is
-what permits factorization inside \(\Q G\). The bound in
-Proposition~\ref{prop:denom} applies to every word in the resulting
-\(n_j\), independently of length or order. It gives an explicit
-rank-one generator for the comparison lattice over \(\Z G\) in
-Section~\ref{sec:crt}.
+commutator when the two lines coincide: a group element adjusts the
+commutator while a permutation of explicit matrix units restores the
+coefficient action. The diagonal entries obtained
+by transport around each orbit multiply to one, which permits
+factorization inside \(\Q G\). Every word in the resulting \(n_j\)
+has the same denominator bound, regardless of length or order.
+Thus a single choice of precision controls both the product and its
+inverse and gives a generator for the comparison lattice over \(\Z G\).
 
 We use \([s,t]=sts^{-1}t^{-1}\) and \(\Ad(s)(t)=sts^{-1}\).
 Actions are on the left, with the rightmost map applied first.
@@ -209,7 +209,7 @@ selected identities.
 
 \section{The common Sylow subgroup}\label{sec:base}
 
-\subsection{Trace and fifth powers}
+\subsection{\texorpdfstring{T\kern0.04em r}{Tr}ace and fifth powers}
 In the basis \(1,\omega\) of \(E\), Frobenius sends \(\omega\) to
 \(-\omega\). The trace pairing \(\langle x,y\rangle=\tr(xy)\) has
 matrix \(\diag(2,4)\) over \(k\). We shall use both its nondegeneracy
@@ -245,15 +245,15 @@ It follows by multiplication that
 \[
        T_x=1+N_x+\tfrac12 N_x^2,\qquad T_x T_y=T_{x+y}.
 \]
-Use \(v\mapsto T_{\bar v}\) to form \(M\rtimes\Xtil\), writing \(t(v)\)
+We use \(v\mapsto T_{\bar v}\) to form \(M\rtimes\Xtil\), writing \(t(v)\)
 for the copy of \(v\). Define \(P\) by imposing
 \begin{equation}\label{eq:carry}
                          t(5v)=\Zd(\bar v).
 \end{equation}
 The elements \(t(5v)\Zd(-\bar v)\) form a central group of order \(25\),
-since \(T_x\) fixes the diagonal pointwise. Projection onto
-\(5\Xtil\) is one-to-one on this subgroup. Hence \(M\) embeds in \(P\)
-and
+since \(T_x\) fixes the diagonal pointwise. The second-coordinate
+projection maps this subgroup bijectively onto \(5\Xtil\).
+Its kernel is therefore trivial, so \(M\) embeds in \(P\) and
 \[
               |P|=5^9\cdot5^4/5^2=5^{11},\qquad P/M=X .
 \]
@@ -274,13 +274,14 @@ For \(s\in P\) one has
 \begin{proof}
 For \(s=t(v)m\) the contribution of \(m\) to \(s^5\) is
 \(\sum_{j=0}^4 T_{-j\bar v}m=0\), since the sums of \(1,j,j^2\) all
-vanish in \(k\). Now use~\eqref{eq:carry}. The commutators with \(Z_i(z)\)
+vanish in \(k\). The fifth-power formula follows from~\eqref{eq:carry}.
+The commutators with \(Z_i(z)\)
 give all of \(D(k)\). Modulo \(D(k)\), those with \(Y_i(y)\) give
 \(Z_i(\bar v y)\), and the quotient by the three indicated coordinates
 is abelian. Commuting once more gives precisely \(D(k)\).
 \end{proof}
 
-\subsection{Two projections and a diagonal translation}
+\subsection{\texorpdfstring{T\kern0.04em w}{Tw}o projections and a diagonal translation}
 Let \(Q\) be given by the same construction with one copy each of
 \(Y(E),Z(E)\) and with \(D\) omitted. Thus \(t\) is additive, \(Y,Z\)
 are commuting additive groups, \(Z(E)\) is central, and
@@ -312,12 +313,13 @@ For \(c\in E\) write \(g_i(c)=Y_i(-c)\) and
        \label{eq:single}\\
  \Ad(g_A(c)g_B(c))(s)&=s\Zd(cx).                  \label{eq:double}
 \end{align}
-In particular \(\alpha_F\) preserves every conjugacy class. For
-\(x\ne0\) take \(c=F(x)/x\), and for \(x=0\) take \(c=0\).
-On the other hand, an inner automorphism of \(Q\) sends all \(t(v)\)
-to \(t(v)Z(c\bar v)\) for a \emph{single} \(c\), by~\eqref{eq:q}.
-If \(\alpha\) were inner, so would be \(\tau_f\), contradicting~\eqref{eq:test-f}. Thus \(\alpha\) is class-preserving, outer and of
-order five.
+Thus \(\alpha_F\) preserves every conjugacy class. The conjugator
+may depend on the element. For \(x\ne0\) we take \(c=F(x)/x\),
+and for \(x=0\) we take \(c=0\). An inner automorphism
+of \(Q\) must send all \(t(v)\) to \(t(v)Z(c\bar v)\) for a
+\emph{single} \(c\), by~\eqref{eq:q}. If \(\alpha\) were inner,
+so would be \(\tau_f\), contradicting~\eqref{eq:test-f}.
+Thus \(\alpha\) is class-preserving, outer and of order five.
 
 \section{The two normal factors and the family}\label{sec:factors}
 
@@ -367,7 +369,7 @@ the exponents modulo five. Let \(U_\rho\) have \(K\)-basis
 \end{equation}
 The fifth power of the first operator gives the last one at
 \(z=\bar v\). Conjugating the second by the first replaces \(u\) by
-\(u-\bar v\) in its exponent. This proves~\eqref{eq:q}.
+\(u-\bar v\) in its exponent. The operators therefore satisfy~\eqref{eq:q}.
 
 The action on \(V=U_\lambda\oplus U_\mu\) is faithful. An element of
 the kernel must have zero shift, so by~\eqref{eq:q} it reduces to
@@ -396,8 +398,9 @@ commutator is \((0,b_C(v,v'))\). Since \(b_C\) is alternating,
 
 Fixing one input of~\eqref{eq:tensor} at the basis vector of index
 zero makes the map on the other input a bijection onto \(W\).
-Consequently \(b_C\) is onto and has zero radical. Identifying \(W\)
-with the subgroup of pairs \((0,w)\), we have
+This proves surjectivity of \(b_C\). Testing a radical vector against
+the two input summands separately forces each of its components to
+vanish. Identifying \(W\) with the subgroup of pairs \((0,w)\), we have
 \begin{equation}\label{eq:intrinsic}
         Z(C_\ell)=C_\ell'=W,\qquad C_\ell/W=V .
 \end{equation}
@@ -425,17 +428,19 @@ when referring to the action of \(Q\) on its designated factor.
 \section{Classification of the twists}\label{sec:classify}
 
 Hertweck's pullback criterion~\cite[Lemma~16.14]{Hertweck2004}
-describes the obstruction for a single twist. Suppose a pullback
+suggests how to test a single twist. Suppose a pullback
 of two surjections onto a common quotient has the property that
 every surjection from it to either factor has the same kernel as
 the corresponding projection. Twisting the first map by \(\sigma\)
 preserves the isomorphism type precisely when automorphisms of
 the two factors induce automorphisms \(\ell_1,\ell_2\) on the quotient with
 \(\sigma\ell_1=\ell_2\) in our left-action convention.
-García-Lucas applies this principle to one normal \(q\)-group
-in~\cite[Section~5]{GarciaLucas}. Here each \(C_{\ell_i}\rtimes P\)
+Garc\'{\i}a-Lucas uses this principle for a single normal \(q\)-group
+in~\cite[Proposition~5.1]{GarciaLucas}. Here each \(C_{\ell_i}\rtimes P\)
 is a pullback of \(C_{\ell_i}\rtimes Q\to Q\) along \(\pi_A\) or
-\(\tau_F\pi_B\), respectively. We analyze the two actions together.
+\(\tau_F\pi_B\), respectively. We identify the two kernels directly
+from the actions. The key restriction is that one automorphism of the
+complement must respect both kernels at once.
 
 Put \(U=F'-F\). We first lift a self-adjoint \(U\), then show that every
 group isomorphism imposes exactly this symmetry.
@@ -463,7 +468,9 @@ isomorphism in the indicated direction.
 \end{proof}
 
 \subsection{Restrictions on the common quotient}
-Suppose now that \(\varphi\colon G_F\to G_{F'}\) is an isomorphism.
+For the converse, suppose that \(\varphi\colon G_F\to G_{F'}\) is
+an arbitrary isomorphism, in the direction opposite to that of
+Lemma~\ref{lem:lift}.
 The unique Sylow subgroups \(A,B\) for their respective primes are
 preserved. We may conjugate the image of \(P\) to \(P\). Indeed
 \(\varphi(P)\) acts on the left cosets of \(P\) in \(G_{F'}\), whose
@@ -481,8 +488,9 @@ Conjugation by \(\varphi|_A,\varphi|_B\) on the two copies of
 We call such an automorphism of \(Q\) \emph{realized} on \(C_\ell\).
 The two tests in~\eqref{eq:realize} are coupled. Both \(\beta_A\)
 and \(\beta_B\) must come from a single \(\gamma\), which also acts
-on the intersection of the kernels. Comparing the last commutator
-in this intersection will force the symmetry in~\eqref{eq:link}.
+on the intersection of the kernels. The last commutator takes values
+in this intersection and forces the difference of the two linear
+parts to be self-adjoint.
 
 \begin{lemma}\label{lem:sign}
 The map of \(X\) induced by \(\gamma\) is \(T=\epsilon\id_X\) for
@@ -537,12 +545,14 @@ Both maps in~\eqref{eq:realize} act on \(Z(E)\) by \(T\).
 Consequently pullback on characters permutes these four labels. By
 trace invariance its action is \(\rho\mapsto\sigma^{-1}(a\rho)\).
 
-If the pairs \(\{\pm1\},\{\pm\mu\}\) are interchanged, dividing
-the images of \(\mu\) and \(1\) gives
-\(\mu\sigma^{-1}(\mu)=\pm1\). But \(\mu^2=1+4\omega\) and
-\(\mu\mu^5=2\). If the pairs are preserved, the same division gives
-\(\sigma^{-1}(\mu)=\pm\mu\). Since \(2-\omega\ne\pm(2+\omega)\),
-we get \(\sigma=\id\) and \(a=\epsilon=\pm1\). Now \(S_i=\id\).
+If the action interchanged the pairs \(\{\pm1\},\{\pm\mu\}\),
+the ratio of the images of \(\mu\) and \(1\) would be the reciprocal
+of the original ratio up to sign. This would give
+\(\mu\sigma^{-1}(\mu)=\pm1\), impossible since \(\mu^2=1+4\omega\)
+and \(\mu\mu^5=2\). Thus the pairs are preserved, and the same
+ratio gives \(\sigma^{-1}(\mu)=\pm\mu\).
+The inequality \(2-\omega\ne\pm(2+\omega)\) excludes Frobenius,
+so \(\sigma=\id\) and \(a=\epsilon=\pm1\). Hence \(S_i=\id\).
 Comparing the second equation of~\eqref{eq:semi} at \((x,y)\)
 and \((xy,1)\) gives \(\tr(x(L_i y-yL_i1))=0\) for every \(x\).
 Thus \(L_i y=b_i y\), with \(b_i=L_i1\).
@@ -574,27 +584,32 @@ on the right of~\eqref{eq:cocycle} is
  \tr\big(-\epsilon y(w_A(x)-w_B(x))
                     +\tfrac12 y^2(c_A-c_B)x\big).
 \]
-After~\eqref{eq:quadratic} the part involving \(c_A-c_B\) is the
-trace of \((c_A-c_B)(x^2y+xy^2)/2\), symmetric in \(x,y\).
-The rest must be symmetric as well. We conclude that
+After substitution from~\eqref{eq:quadratic}, the cubic term involving
+\(c_A-c_B\) is the trace of \((c_A-c_B)(x^2y+xy^2)/2\).
+Antisymmetrizing in \(x,y\) removes this term. Since the left side
+of the cocycle equation is symmetric, the remaining alternating
+part vanishes as well. Thus
 \begin{equation}\label{eq:link}
                           \partial(h_A-h_B)=0.
 \end{equation}
 
 \subsection{The constraint from the other two commutators}
-We normalize both realized maps in~\eqref{eq:realize}.
-First postcompose with the automorphism
+We normalize both realized maps in~\eqref{eq:realize} in two steps.
+To remove the common sign, we first postcompose with the automorphism
 \[
  t(v)\longmapsto t(\epsilon v),\qquad
  Y(y)\longmapsto Y(y),\qquad Z(z)\longmapsto Z(\epsilon z).
 \]
 For \(\epsilon=-1\) it is realized by the \(\F_\ell\)-linear map
 \(\sum a_u e_{\rho,u}\mapsto\sum a_u^\ell e_{\rho,-u}\) on each
-space. This follows from \(\xi^\ell=\xi^{-1}\) and~\eqref{eq:rep}, and~\eqref{eq:tensor} shows compatibility with
-the group law. Next postcompose by \(\Ad(t(v_i))\) with
-\(\bar v_i=-\epsilon b_i\), removing the extra \(Z\)-coordinate of
-the image of \(Y\). Inner automorphisms of \(Q\) are realized by
-the given action of \(Q\).
+space. Indeed, \(\xi^\ell=\xi^{-1}\) gives the required change of
+scalars in~\eqref{eq:rep}, and~\eqref{eq:tensor} gives compatibility
+with the group law.
+
+The remaining shear can be removed by an inner automorphism.
+Postcomposition by \(\Ad(t(v_i))\) with \(\bar v_i=-\epsilon b_i\)
+cancels the extra \(Z\)-coordinate in the image of \(Y\).
+Every inner automorphism of \(Q\) is realized by the given action of \(Q\).
 
 For the second map the contribution of the two twists before the
 sign change is \(F'(\epsilon x)-\epsilon F(x)=\epsilon U(x)\).
@@ -615,10 +630,13 @@ If \(\psi\) in~\eqref{eq:psi} is realized on \(C_\ell\), then
 An automorphism realizing \(\psi\) induces intertwiners on \(V,W\)
 by~\eqref{eq:intrinsic}. The disjoint pairs of \(Z(E)\)-characters
 force the two summands of \(V\) to be preserved separately.
-On each of the three spaces the intertwiner commutes with the scalar
-\(\zeta\), by choosing \(z\) with \(\tr(\rho z)=1\).
-It is therefore \(K\)-linear. The weights of \(Y\) on each space are
-distinct by nondegeneracy of trace. Thus the three maps take the form
+The realized automorphism fixes the center of the acting group
+pointwise. On each space, multiplication by \(\zeta\) is the action
+of a central element with parameter \(z\) satisfying \(\tr(\rho z)=1\).
+The intertwiner commutes with this scalar, which generates the
+coefficient field over the prime field. It is therefore \(K\)-linear.
+The weights of \(Y\) on each space are distinct by nondegeneracy
+of trace. Thus the three maps take the form
 \(e_{\rho,u}\mapsto r_\rho(u)e_{\rho,u}\) with \(r_\rho(u)\in K^\times\).
 Applying the intertwining identity for \(t(v)\) to \(e_{\rho,0}\)
 gives
@@ -631,8 +649,8 @@ in~\eqref{eq:tensor} gives the additional identity
 \[
  r_\lambda(u)r_\mu(v)=r_\nu((\lambda u+\mu v)/\nu).
 \]
-Divide the equality for \((u,0)\) by that for \((-u,0)\).
-The even terms of~\eqref{eq:r} cancel. Since \(2\ne0\) in \(k\)
+Dividing the equality at \((u,0)\) by the one at \((-u,0)\)
+cancels the even terms of~\eqref{eq:r}. Since \(2\ne0\) in \(k\)
 and \(\zeta\) has order five, we obtain
 \begin{equation}\label{eq:trace-test}
  \tr\big(\lambda h(u)-\nu h(\lambda u/\nu)\big)=0
@@ -648,9 +666,10 @@ As \(u^5\) ranges through \(E\), the trace pairing forces \(a_1=0\).
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(1)}]
-Lemma~\ref{lem:tensor} applied twice shows that
-\(\epsilon h_A\) and \(\epsilon h_B+U\) are multiplications.
-Subtracting and using~\eqref{eq:link} gives \(\partial U=0\).
+Applying Lemma~\ref{lem:tensor} to the two normalized maps shows that
+\(\epsilon h_A\) and \(\epsilon h_B+U\) are field multiplications.
+Both are self-adjoint for the trace pairing. Taking their difference
+and using~\eqref{eq:link} gives \(\partial U=0\).
 The converse is Lemma~\ref{lem:lift}. The map
 \(\partial\colon\End_k(E)\to\Alt^2_k(E,k)\) has a four-dimensional
 domain and a one-dimensional target. It is onto by~\eqref{eq:test-f}. Each fiber has \(5^3=125\) elements, and
@@ -724,9 +743,10 @@ the separate case \(p_{0,0}=\avg C\).
 The action of \(Q\) on \(V,W\) carries \(R_\phi\) to \(R_{q\phi}\)
 for \(q\in Q\), with \(q\phi=\phi\circ q^{-1}\). It permutes the
 idempotents of Lemma~\ref{lem:fourier} by the corresponding action on
-labels. We shall take orbits of the \emph{rational} idempotents under
-\(Q\). If \(q\) fixes one rational idempotent, it fixes all its
-individual Fourier terms. Indeed, if \(q\) takes a nonzero label to
+labels. The scalar orbits in that lemma give the \emph{rational}
+idempotents. We now take orbits of these sums under \(Q\).
+If \(q\) fixes a rational idempotent, it fixes each of its Fourier
+terms. Indeed, if \(q\) takes a nonzero label to
 its scalar multiple by \(c\), then \(c^{|q|}=1\) because the two
 actions commute. Since \(5\nmid\ell-1\), this forces \(c=1\).
 
@@ -742,13 +762,17 @@ Except on the orbit of \(\avg C\), the space \(L\) is zero or a line.
 Every \(q\) stabilizing \(e'\) satisfies \(x(q)\in L\).
 \end{lemma}
 \begin{proof}
-For a label with \(\phi\ne0\), fixing it requires preserving \(\phi\)
-on \(W\). The operators \(Z(z)\) on \(W\) include multiplication by
-\(\zeta\). Invariance would give \(\phi((\zeta-1)w)=0\) for all
-\(w\), which is impossible. For \(\phi=0,\theta\ne0\) one has
-\(R_\phi=V\). Apply the same argument on a summand of \(V\) where
-\(\theta\) is nonzero. Hence \(L\) is proper in both cases.
-Finally \(q^5=Z(x(q))\), which proves the stabilizer assertion.
+Fix a nonzero label in the idempotent and suppose that every
+element of the center of the acting group fixes it.
+If \(\phi\ne0\), this forces invariance of \(\phi\) on \(W\).
+The operators \(Z(z)\) on \(W\) include multiplication by
+\(\zeta\). Invariance gives \(\phi((\zeta-1)w)=0\) for all
+\(w\), a contradiction since the multiplier is invertible.
+For \(\phi=0,\theta\ne0\) one has \(R_\phi=V\), and the same argument
+applies on a summand of \(V\) where \(\theta\) is nonzero.
+Hence \(L\) is proper in both cases. The fifth power of any element
+of the stabilizer still fixes the label. Since \(q^5=Z(x(q))\),
+the image of the stabilizer lies in the indicated subspace.
 \end{proof}
 
 Let \(Q_L=x^{-1}(L)\le Q\). It is normal and contains the stabilizer
@@ -772,7 +796,7 @@ In particular \(e_*\) is central in both group algebras. The only
 such orbit sum with nonzero augmentation is \(\avg C\), as follows
 by multiplying by \(\avg C\).
 
-\section{Two isomorphisms after inverting one prime}\label{sec:local}
+\section{\texorpdfstring{T\kern0.04em w}{Tw}o isomorphisms after inverting one prime}\label{sec:local}
 
 For \(i=A,B\) put \(R_i=\Z[1/\ell_i]\). Denote by \(b_z\) the
 automorphism of \(N\) acting by \(Z(z)\) on \(B\) and trivially on
@@ -812,10 +836,12 @@ maps on \(P\) are \(\alpha_F\) for \(i=A\) and \(\id\) for \(i=B\).
 Over \(\Q\) both maps fix all the \(e_u\) of both partitions.
 \end{proposition}
 \begin{proof}
-The coefficient map on a nontrivial summand is invertible by replacing
-\(d_L\) by \(-d_L\). Indeed the \(e_u\) are central and orthogonal
-in \(R_i N\) and every \(b_z\) preserves them. The map on \(P\)
-is induced by a group automorphism fixing \(x\).
+The coefficient map on a nontrivial summand has inverse obtained by
+replacing \(d_L\) by \(-d_L\). Indeed, the \(e_u\) are central and
+orthogonal in \(R_i N\), and every \(b_z\) fixes them. Thus the image
+of each component depends only on that component, independently of
+the coefficient representative. The map on \(P\) is induced by a
+group automorphism fixing \(x\).
 
 To verify the crossed relation, take \(s\) over \(x\) and \(a e_u\)
 in the source coefficient algebra. Conjugation by \(s\) sends the
@@ -842,11 +868,13 @@ since all other summands have augmentation zero. Finally each
 blocks proves the last assertion.
 \end{proof}
 
-Thus \(\calF_B\) is available at every prime except possibly \(199\),
-where \(\calF_A\) is available. At \(5\) both are available. Rational
-compatibility is the hypothesis in Hertweck's semilocal gluing
-result~\cite[Proposition~1.6]{Hertweck2004}. For descent to \(\Z\)
-we will prove the more precise comparison
+The definition of \(\calF_B\) requires inverting only \(199\),
+so the map is defined over the localization at every other prime.
+At the excluded prime we have
+\(\calF_A\), and at \(5\) we have both maps. Hertweck's semilocal
+argument requires that the two maps agree over the rationals up to
+inner conjugation~\cite[Proposition~1.6]{Hertweck2004}. To descend
+to \(\Z\) we prove the sharper comparison
 \begin{equation}\label{eq:compare}
  \calF_A=\Ad(w)\calF_B,\qquad w^5=1,\qquad
  w=\prod_{j=1}^{b}(1+n_j),\qquad n_j^2=0
@@ -881,8 +909,9 @@ Each \(Z(z)\) with \(z\in L\) fixes the individual labels
 the unit on each \(p=p_{\phi,\theta}\) first.
 
 If \(\phi=0\), then \(R_\phi=V\) and \(\C C p=\C p\) by the
-eigenvalue formula in Lemma~\ref{lem:fourier}. Use the identity \(p\)
-for every \(z\). Suppose henceforth that \(\phi\ne0\).
+eigenvalue formula in the proof of Lemma~\ref{lem:fourier}.
+The identity \(p\) implements the action for every \(z\).
+Suppose henceforth that \(\phi\ne0\).
 The action of \(Z(z)\) on \(W\) must be trivial for \(z\in L\),
 since otherwise its difference from the identity is an invertible
 scalar and it cannot preserve \(\phi\). Hence
@@ -917,16 +946,18 @@ Put
  h_\phi=\frac1{m_\phi}\sum_{b\in\bar U'}\kappa(b)p,\qquad
  E_{a,t}=\iota(a)h_\phi\iota(-t)\qquad (a,t\in\bar U).
 \end{equation}
-The average is idempotent. For \(a\ne0\), choose \(b\) with
-\(B_\phi(a,b)\ne0\). Inserting \(\kappa(b)\) next to \(h_\phi\)
+The average is idempotent. For \(a\ne0\), perfection of the pairing
+gives \(b\) with \(B_\phi(a,b)\ne0\).
+Inserting \(\kappa(b)\) next to \(h_\phi\)
 and moving it past \(\iota(a)\) by~\eqref{eq:weyl} gives
 \(h_\phi\iota(a)h_\phi=0\). Consequently
 \[
  E_{a,t}E_{s,r}=\mathbf{1}_{t=s}E_{a,r},\qquad
                   \sum_{t\in\bar U} E_{t,t}=p .
 \]
-For the sum use~\eqref{eq:weyl} in~\eqref{eq:units}. Summation over
-\(t\) kills every term with \(b\ne0\) and gives \(m_\phi\) for \(b=0\).
+For the diagonal sum, substituting~\eqref{eq:weyl} into~\eqref{eq:units}
+leaves a character sum over \(t\). It vanishes for \(b\ne0\)
+and equals \(m_\phi\) for \(b=0\).
 The units span the corner, since
 \[
  \iota(a)p=\sum_t E_{t+a,t},\qquad
@@ -946,41 +977,43 @@ Since \(h_\phi\) is fixed, the action on the matrix units sends
                  v_{z,p}=\sum_{t\in\bar U} E_{S_z t,t}
 \end{equation}
 implements this action. The permutation matrices multiply according
-to addition of \(z\) and have determinant one, since every cycle
-has length one or five. In particular their fifth powers equal \(p\).
-These two conditions characterize the choice among implementing matrices.
-Two differ by a scalar, and a scalar whose fifth and \(m_\phi\)-th
-powers are one is one, since \(m_\phi\) is a power of \(\ell\).
+to addition of \(z\). Since every cycle has length one or five,
+each matrix has determinant one and fifth power equal to the corner
+identity \(p\). These two conditions determine the implementing
+matrix uniquely. Any two such matrices differ by a scalar whose
+fifth and \(m_\phi\)-th powers are both one. This scalar is one
+because \(m_\phi\) is a power of \(\ell\).
 For \(\phi=0\) retain \(v_{z,p}=p\).
 
-Take \(v_z\) to be the sum of these elements on all Fourier terms
+We take \(v_z\) to be the sum of these elements on all Fourier terms
 of \(e_*\). Each \(q\in Q\) preserves the two input spaces, carries
 their radicals to those for \(q\phi\), and commutes with \(Z(z)\).
 Hence it takes \(v_{z,p}\) to \(v_{z,q\cdot p}\), proving
 \(Q\)-invariance. For nonzero \(\phi\) the scalar multiples of the
-label have the same radicals and the same permutation in~\eqref{eq:perm}. Choose common coset representatives for these
-labels. In summing~\eqref{eq:units} and~\eqref{eq:perm} over a
-scalar orbit, the only character values occur in \(p\), where the
-sum is rational by Lemma~\ref{lem:fourier}. The denominator divides
+label have the same radicals and the same permutation in~\eqref{eq:perm}.
+We can therefore choose common coset representatives for these labels.
+Expanding~\eqref{eq:units} in~\eqref{eq:perm}, we see that only
+\(p\) involves character values. Its sum over the scalar orbit
+is rational by Lemma~\ref{lem:fourier}. The denominator divides
 \[
               |W|\,|R_\phi|\,m_\phi=|C|/m_\phi.
 \]
-For \(\phi=0\) use Lemma~\ref{lem:fourier} directly.
+For \(\phi=0\) the bound follows from Lemma~\ref{lem:fourier} directly.
 Multiplication by \(e_u\) selects a union of whole scalar orbits
 and introduces no additional denominator. This proves all assertions.
 \end{proof}
 
 \section{Comparison on pairs of orbits}\label{sec:pairs}
 
-In the first public odd-order counterexamples, Diego García-Lucas compares
-the actions for a single normal \(q\)-group using a cyclic grading
-and a central unit. His \href{https://github.com/diegog-l/oddiso}{preprint
-of 5 December 2026} treats every pair of distinct odd primes and uses
-elementary factorization and single-scalar
-approximation~\cite[Theorem~A and Lemmas~2.3--2.4]{GarciaLucas}.
-Here the two partitions come from different normal factors. To obtain
-the diagonal product needed for factorization we first have to
-intertwine the actions on their common stabilizer.
+To compare the two localized maps we must reconcile the actions on
+each common stabilizer. In the construction of Garc\'{\i}a-Lucas,
+a cyclic grading and a central unit suffice for a single normal
+\(q\)-group~\cite[Theorem~A and Section~4]{GarciaLucas}.
+Here the two partitions come from different normal factors. We first
+intertwine the actions at one pair of idempotents, then transport
+the intertwiner around its orbit. The resulting diagonal product
+allows us to apply the elementary factorization and approximation
+of~\cite[Lemmas~2.3--2.4]{GarciaLucas}.
 
 Fix an orbit sum for each factor, at least one nontrivial, with
 associated spaces \(L_A,L_B\). The finer products
@@ -1034,21 +1067,22 @@ and the fifth-power assertion.
 
 \smallskip
 \noindent\emph{Only \(A\) has a nontrivial orbit.}
-Here \(\Delta=0\) and \(\sigma_B=\id\). Take \(w_0=g_B(c_{L_A})e\).
-This acts trivially on \(A\), the \(B\)-coefficient algebra is
-compressed by \(\avg B\), and \(\sigma_A=\Ad(g_B(c_{L_A}))\).
+Here \(\Delta=0\) and \(\sigma_B=\id\). We take \(w_0=g_B(c_{L_A})e\).
+This unit fixes the coefficient corner because it acts trivially
+on \(A\) and the \(B\)-factor is compressed by \(\avg B\).
+The second identity follows from \(\sigma_A=\Ad(g_B(c_{L_A}))\).
 
 \smallskip
 \noindent\emph{Only \(B\) has a nontrivial orbit.}
-Again \(\Delta=0\). Take \(w_0=g_A(c_{L_B})e\), which fixes the
+Again \(\Delta=0\). We take \(w_0=g_A(c_{L_B})e\), which fixes the
 coefficient corner. On \(P_J\), conjugation by
 \(g_A(c_{L_B})g_B(c_{L_B})\) agrees with \(\alpha_F\) by~\eqref{eq:double}, since \(F(x)=c_{L_B}x\) on \(J=L_B\).
 
 \smallskip
 \noindent\emph{Both orbits are nontrivial and \(J=0\).}
 Here \(P_J=M\) and both \(\sigma_i\) are the identity on \(M\).
-Take \(w_0=Z_B(\Delta)e\), whose action on coefficients is
-\(b_\Delta\).
+The unit \(w_0=Z_B(\Delta)e\) acts on coefficients by
+\(b_\Delta\), as required.
 
 \smallskip
 \noindent\emph{Both orbits are nontrivial and \(J\ne0\).}
@@ -1065,6 +1099,12 @@ with \(P_J\). So does \(v_{-k_0}\), and \(\sigma_B(P_J)=P_J\).
 On coefficients their joint action is \(b_{\Delta+k_0}b_{-k_0}
 =b_\Delta\). This proves~\eqref{eq:corner} in the last case.
 \end{proof}
+
+The two factors in~\eqref{eq:orth} play different roles.
+The group element restores commutation with the stabilizer.
+The permutation unit restores the prescribed action on coefficients.
+Of the next two examples, only the second needs a nonidentity
+permutation.
 
 \begin{example}\label{ex:line}
 A line that occurs in both factors is
@@ -1107,10 +1147,11 @@ nonzero element of \(\bar U\), so omitting \(v_{-k_0}\) would give
 the wrong action on coefficients.
 \end{example}
 
-\subsection{Transport and the diagonal product}
-Choose representatives \(s\) of \(P/P_J\) above the elements of
+\subsection{\texorpdfstring{T\kern0.04em r}{Tr}ansport and the diagonal product}
+We choose representatives \(s\) of \(P/P_J\) above the elements of
 a \(k\)-linear complement of \(J\) in \(X\), using \(1\) above zero.
-Set
+With this choice the linear and quadratic terms in the diagonal
+product cancel when summed over the complement. Set
 \begin{equation}\label{eq:transport}
  \begin{aligned}
   e_s&=ses^{-1}, & E_*&=\sum_s e_s,\\
@@ -1133,8 +1174,10 @@ the \(e_s\)-corner and has inverse
 \(\sigma_B(s)w_0^{-1}{\sigma_A(s)}^{-1}\) there. Replacing \(s\) by
 \(sh\), \(h\in P_J\), inserts
 \(\sigma_A(h)w_0{\sigma_B(h)}^{-1}=w_0\) by~\eqref{eq:corner}.
-It follows that \(w_{ts}=\sigma_A(t)w_s{\sigma_B(t)}^{-1}\)
-for \(t\in P\). Summation gives the intertwining on \(P\).
+Thus the transport depends only on the coset, so
+\(w_{ts}=\sigma_A(t)w_s{\sigma_B(t)}^{-1}\) for \(t\in P\).
+Left multiplication merely permutes the cosets. Summing the last
+identity therefore gives the intertwining on \(P\).
 On the coefficient algebra, every element supported on \(e_s\)
 has the form \(s(ae)s^{-1}\) in the source with \(a\in\Q N\).
 Applying the two maps to this expression transports the first
@@ -1161,11 +1204,12 @@ This gives~\eqref{eq:product}.
 \section{Factorization in the rational group algebra}\label{sec:factor}
 
 \subsection{The summand of the quotient group}
+The one pair omitted above consists of the two trivial orbits.
 Multiplication by \(\avg N=\avg A\avg B\) identifies \(\Q P\)
 with \(\calA\avg N\). The inverse is the projection induced by
 \(G\to P\), since \(n\avg N=\avg N\) for \(n\in N\).
 Here the two local maps reduce to \(\alpha_F\) and the identity.
-Put \(Z_0=\Zd(E)\). Take one nonzero \(k\)-linear form
+Put \(Z_0=\Zd(E)\). We take one nonzero \(k\)-linear form
 \(\vartheta\colon E\to k\) for each of the six kernel lines and put
 \[
              e_\vartheta=
@@ -1214,15 +1258,16 @@ We have \(g e_j=z^j e_j\), and
         t(v)g {t(v)}^{-1}=g\Zd(-c\bar v).
 \]
 The last equality follows from the cancellation of the two
-\(D\)-coordinates in \(T_{\bar v}\). Thus conjugation translates
-\(j\) by \(\vartheta(c\bar v)\) and is transitive on the five
-idempotents. Transport to the \(e_0\)-corner along these conjugations
+\(D\)-coordinates in \(T_{\bar v}\). Hence conjugation translates
+\(j\) by \(\vartheta(c\bar v)\). As the multiplier is nonzero, the
+translation parameter runs through the whole field, so the action on
+the five idempotents is transitive. Transport to the \(e_0\)-corner
 gives entries \(z^j e_0\), whose product is \(e_0\). When these
 calculations are used in \(\calA\), every corner idempotent in this
 paragraph is multiplied by \(\avg N\).
 
-\subsection{From diagonal entries to square-zero factors}
-García-Lucas uses the six transvections in Whitehead's identity
+\subsection{\texorpdfstring{F\kern0.04em r}{Fr}om diagonal entries to square-zero factors}
+Garc\'{\i}a-Lucas uses the six transvections in Whitehead's identity
 for cyclically permuted idempotents~\cite[Lemma~2.4]{GarciaLucas}.
 We record the calculation for the commuting entries of our orbits
 of sizes \(5\) and \(25\), keeping track of the support of each
@@ -1258,7 +1303,8 @@ other diagonal entries equal to \(e\). Multiplying these matrices
 gives the desired diagonal by commutativity and the product identity.
 In the ordered positions \((i,1)\), let \(E_{ab}(x)\) denote the
 matrix with entry \(x\) in position \((a,b)\) and zeros elsewhere.
-Direct multiplication gives
+The following ordered multiplication uses only a unit and its
+inverse, so it is valid over a noncommutative corner as well.
 \begin{equation}\label{eq:elementary}
  \begin{aligned}
  W(z)&=(I+E_{12}(z))(I-E_{21}(z^{-1}))(I+E_{12}(z))
@@ -1279,16 +1325,17 @@ Section~\ref{sec:pairs}, including all choices of the two original
 orbit sums except \((\avg A,\avg B)\). The supports are orthogonal
 central idempotents adding to one. Lemma~\ref{lem:transport} and~\eqref{eq:wP}
 give \(w^5=1\) and the comparison in~\eqref{eq:compare}.
-Apply Lemma~\ref{lem:matrix} using~\eqref{eq:product} and then~\eqref{eq:small}
-to obtain the
-factorization in~\eqref{eq:compare}. The order of the factors within
-each two-by-two calculation is that of~\eqref{eq:elementary}.
+Lemma~\ref{lem:matrix} applied first to~\eqref{eq:product} and then
+to the quotient blocks in~\eqref{eq:small} gives the factorization
+in~\eqref{eq:compare}. Within each two-by-two calculation the factors
+occur in the order of~\eqref{eq:elementary}.
 
 \subsection{A common denominator for all products}
-The precision chosen in the proof of~\cite[Lemma~2.3]{GarciaLucas}
-depends on the number of elementary factors. In our family the
-supports in Lemma~\ref{lem:matrix} give one denominator for arbitrary
-words in the \(n_j\), including repetitions in any order.
+The supports in Lemma~\ref{lem:matrix} give one denominator for
+arbitrary words in the \(n_j\), including repetitions in any order.
+In the proof of~\cite[Lemma~2.3]{GarciaLucas}, the precision depends
+on the number of elementary factors. The bound below removes that
+dependence for this family.
 Write \(\Lambda=\Z G\).
 
 \begin{proposition}\label{prop:denom}
@@ -1300,15 +1347,16 @@ the \(n_j\) just constructed satisfies
 \]
 \end{proposition}
 \begin{proof}
-Work first in a single matrix corner of Lemma~\ref{lem:matrix}.
+First consider a single matrix corner of Lemma~\ref{lem:matrix}.
 If \(\mathcal D\) is the subgroup generated by the transported
 entries \(z_i\), the product of two terms
 \(s_i a s_j^{-1}\) and \(s_k b s_l^{-1}\), with \(a,b\in\mathcal D\),
 is zero for \(j\ne k\) and \(s_i(ab)s_l^{-1}\) otherwise.
 Products from different central summands vanish. Thus every nonempty
 word in the \(n_j\) is zero or a single such term up to sign.
-All \(s_i\) here are group elements, so it suffices to bound the
-denominators in \(\mathcal D\).
+Since the \(s_i\) are group elements, multiplication on either side
+by a transporting element merely permutes coefficients. It therefore
+suffices to bound the denominators in \(\mathcal D\).
 
 On a pair orbit,~\eqref{eq:diagonal} and Lemma~\ref{lem:corner}
 place \(\mathcal D\) in the group of elements \(me\), \(m\in M\),
@@ -1325,10 +1373,12 @@ Proposition~\ref{prop:correction} bound the denominators in
 \(|N|\), also when no \(v_z\) is needed.
 
 On a corner from~\eqref{eq:small} the group consists of elements
-\(z^j e_0\avg N\). The denominator of \(e_0\) divides \(25\cdot5\)
-by its two subgroup averages and the definition of \(e_\vartheta\).
-Thus the denominator divides \(5^3|N|\), which divides \(|G|\).
-The empty word is \(1\). Taking integral linear combinations completes
+\(z^j e_0\avg N\). The denominator of \(e_0\) divides \(25\cdot5\).
+Indeed, the two averages defining \(e_\vartheta\) have common
+denominator 25, and the cyclic average contributes at most one
+further factor of five. The resulting denominator divides \(5^3|N|\),
+which divides \(|G|\). The empty word is \(1\).
+Taking integral linear combinations completes
 the proof.
 \end{proof}
 
@@ -1340,21 +1390,20 @@ Inside \(\calA\) we have \(\Lambda=\bigcap_p\Lambda_{(p)}\), as
 is seen in the group basis. The same equality for units follows
 by applying it to an element and its inverse.
 
-Diego García-Lucas already used the single-scalar approximation
-\(1+n_j\mapsto1+d_a n_j\) in his
-\href{https://github.com/diegog-l/oddiso}{preprint of 5 December 2026}
-to obtain the first public odd-order counterexamples for every pair
-of distinct odd primes~\cite[Theorem~A and Lemmas~2.3--2.4]{GarciaLucas}.
-More precisely, take \(L=\calF_B(\Z G_F)\), \(\Gamma=\Z G\),
+Precision 150 suffices for the entire ordered product and its inverse.
+Proposition~\ref{prop:denom} gives a common denominator for every
+coefficient in the expansion obtained by the substitution
+\(1+n_j\mapsto1+d_a n_j\). This is the single-scalar approximation
+of Garc\'{\i}a-Lucas~\cite[Theorem~A and Lemmas~2.3--2.4]{GarciaLucas}.
+For the integral isomorphism we set \(L=\calF_B(\Z G_F)\), \(\Gamma=\Z G\),
 \(p=199\) and \(W=w\). Proposition~\ref{prop:local}
-and~\eqref{eq:compare} give exactly the hypotheses of his Lemma~2.3,
+and~\eqref{eq:compare} give the two local equalities in his Lemma~2.3,
 \[
  L[1/p]=\Gamma[1/p],\qquad W L_{(p)} W^{-1}=\Gamma_{(p)} ,
 \]
-with \(W\) a product of elementary units. We prove the approximation
-here for both parts \textup{(2)} and \textup{(3)} of Theorem~\ref{thm:main}, using
-Proposition~\ref{prop:denom} to bound the precision for the product
-and its inverse simultaneously.
+with \(W\) a product of elementary units. We give the argument with
+a variable exceptional prime so that it applies to both
+\textup{(2)} and \textup{(3)} of Theorem~\ref{thm:main}.
 
 \begin{lemma}\label{lem:crt}
 Take \(S=\{5,149,199\}\), an exceptional prime \(r\in S\), and
@@ -1383,10 +1432,11 @@ Such an inverse exists by coprimality. For a central indeterminate
 \[
        U(T)=\prod_{j=1}^{b}(1+T n_j)\in\Omega[T].
 \]
-Since \(n_j^2=0\), the reverse product with minus signs is a
-polynomial inverse. In particular \(U(0)=1,\ U(1)=w\) and
-\(w^{-1}\in\Omega\). By subtracting the values at zero and at one,
-respectively, we obtain
+Since \(n_j^2=0\), reversing the factors and negating the square-zero
+terms gives a polynomial inverse with coefficients in the same
+algebra. Thus \(U(0)=1,\ U(1)=w\) and \(w^{-1}\in\Omega\).
+We can therefore compare both polynomials with their values at
+zero and at one without increasing the denominator bound. We obtain
 \begin{align*}
  U(d_a)-1,\quad {U(d_a)}^{-1}-1&\in d_a\Omega,\\
  U(d_a)w^{-1}-1,\quad w {U(d_a)}^{-1}-1&\in(d_a-1)\Omega .
@@ -1399,15 +1449,17 @@ gives~\eqref{eq:approx} for the elements and their indicated inverses.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(2)}]
-Use \(r=199\). At \(p\ne199\), Proposition~\ref{prop:local}
-identifies \(\Z_{(p)}G_F\) with \(\Lambda_{(p)}\) by \(\calF_B\).
-Conjugation by \(u_a\) preserves the target there. At \(199\) we have
+The exceptional prime is now \(r=199\). At \(p\ne199\),
+Proposition~\ref{prop:local} identifies \(\Z_{(p)}G_F\) with
+\(\Lambda_{(p)}\) by \(\calF_B\). Lemma~\ref{lem:crt} shows that
+conjugation by \(u_a\) preserves the target there. At \(199\) we have
 \[
        \Ad(u_a)\calF_B=\Ad(u_a w^{-1})\calF_A ,
 \]
-which again maps \(\Z_{(199)}G_F\) \emph{onto} \(\Lambda_{(199)}\).
-Since this is one rational isomorphism, intersecting the equalities
-gives \(\Ad(u_a)\calF_B(\Z G_F)=\Z G\). Rational inner conjugation
+which maps \(\Z_{(199)}G_F\) onto \(\Lambda_{(199)}\) by the
+second assertion of the lemma. The same rational isomorphism thus
+works at every prime. Intersecting its local images gives
+\(\Ad(u_a)\calF_B(\Z G_F)=\Z G\). Rational inner conjugation
 preserves augmentation, as does \(\calF_B\). In particular
 \begin{equation}\label{eq:integral}
  \Z H\xrightarrow{\ \sim\ }\Z G,\qquad
@@ -1429,10 +1481,12 @@ The rational left lattice determined by these local maps is
 It is stable on the right by \(\calF_B(\Z G_F)\) because
 \(w\calF_B(h)=\calF_A(h)w\). For \(u=u_{150}(199)\) the equalities
 \(\Lambda_{(p)}u=\Lambda_{(p)}w_p\) of Lemma~\ref{lem:crt} give
-\(I=\Lambda u\) directly. Equivalently the tuple \({(w_p)}_p\) belongs
-to the identity double coset under left multiplication by local
-units and right multiplication by one rational unit. The same
-equalities hold after completion.
+\(I=\Lambda u\). Indeed, right multiplication by the inverse of the
+proposed generator reduces the intersection to the integral group
+ring. Equivalently, the tuple \({(w_p)}_p\) belongs to the identity
+double coset under left multiplication by local units and right
+multiplication by one rational unit. The same equalities hold after
+completion.
 
 There is also a stable matrix identity behind the factorization.
 For \(n=e_i n e_j\) as in Lemma~\ref{lem:matrix}, put \(p_0=e_i\).
@@ -1446,34 +1500,35 @@ in~\eqref{eq:u}, gives the generator of \(I\) directly in rank one.
 This argument requires no appeal to Jacobinski cancellation.
 
 \subsection{Choices in the formulas}
-All the constructions are finite. To specify a single ordered
-product one can use the following conventions. Order field elements
-by their coordinates in the displayed bases, using least nonnegative
-residues, and order tuples lexicographically. Use the coordinate
-bases in the order displayed, with basis vectors of \(U_\rho\)
-in increasing order of \(u\). Order subspaces and functionals by
-their lists of elements and of values, respectively, in these
-orders. Use the first member of each orbit, the first available
-complement, and the first available lift. On a kernel line use the
-first nonzero functional having that kernel. In the single
-nontrivial factor cases use the zero pair as before. Order the
-diagonal entries with the base entry first and the remaining
-representatives in increasing order. For each successive entry
-multiply the six transvections of~\eqref{eq:elementary} in the
-displayed order. Products from distinct central summands commute.
-These conventions and~\eqref{eq:crt} specify the maps without
-having to list the coefficients of a group basis.
+The following conventions specify one ordered product.
+Field elements are ordered by their coordinates in the displayed
+bases, using least nonnegative residues. Tuples are ordered
+lexicographically. The coordinate bases occur in the order displayed,
+with the basis vectors of \(U_\rho\) in increasing order of \(u\).
+We compare subspaces by their sorted lists of elements and
+functionals by their lists of values on the ordered domain.
+
+We use the first member of each orbit, the first available complement
+and the first available lift. For each kernel line we use the first
+nonzero functional having that kernel. When only one factor has a
+nontrivial orbit, the base pair is the zero pair as before.
+The diagonal begins with the base entry. The remaining entries
+follow in increasing order of their representatives. Each successive
+entry contributes the six transvections of~\eqref{eq:elementary} in
+the displayed order. Products from distinct central summands commute.
+These conventions and~\eqref{eq:crt} specify the maps without listing
+the coefficients of a group basis.
 
 \section{Normalizing units and central Picard classes}\label{sec:pic}
 
 \subsection{The obstruction to a normalizing unit}\label{sec:normalizer}
-The two maps of Section~\ref{sec:local} serve different purposes.
-Neither requires a unit in \(\Z P\) inducing \(\alpha\) on \(P\).
-The following odd-order case of the normalizer theorem of Jackowski
-and Marciniak~\cite[Theorem~3.6]{JM} explains why such a requirement
-would fail. The first paragraph of the proof is Krempa's
-anti-involution argument for the innerness of the
-square~\cite[Theorem~3.2]{JM}, also recorded in~\cite[Lemma~17.1]{Hertweck2004}.
+Neither map in Section~\ref{sec:local} requires a unit in \(\Z P\)
+inducing \(\alpha\) on \(P\). The odd-order normalizer theorem of
+Jackowski and Marciniak~\cite[Theorem~3.4]{JM} explains why no such
+unit exists. We include the argument because it isolates the role
+of parity. The first step is Krempa's anti-involution argument for
+the innerness of the square~\cite[Theorem~3.2]{JM},
+also recorded in~\cite[Lemma~17.1]{Hertweck2004}.
 
 \begin{proposition}\label{prop:normal}
 Let \(J\) be a finite group of odd order. A unit of \(\Z J\)
@@ -1491,10 +1546,11 @@ are integers whose squares sum to the coefficient of \(1\) in
 
 Conjugation by \(u\) fixes every class sum, so \(\sigma\) is
 class-preserving. If its order were even, some power would be a
-class-preserving involution. Each class has odd cardinality and
-would contain a fixed point. The fixed subgroup would then meet
-every class. A proper subgroup \(K<J\) cannot do this, since its
-at most \([J:K]\) conjugates share the identity and cover at most
+class-preserving involution. Each class has odd cardinality, so the
+involution would fix a point in every class. Its fixed subgroup
+would therefore meet every class, so its conjugates would cover the
+group. Yet a proper subgroup \(K<J\) has at most \([J:K]\) conjugates.
+They all contain the identity, so their union has at most
 \(1+[J:K](|K|-1)<|J|\) elements. This excludes the involution.
 Thus \(\sigma\) is a power of its inner square.
 \end{proof}
@@ -1516,11 +1572,17 @@ to \(R\) is right multiplication by a unit \(v\). Right linearity
 is equivalent to \(\beta(a)v=va\) for all \(a\). Thus its class is
 trivial exactly when \(\beta\) is inner by a unit of \(R\).
 
+Keating~\cite{Keating} used outer automorphisms of finite groups of
+prime-power order to obtain nontrivial Picard classes that remain
+nontrivial at the underlying prime. Here we first identify such a
+class on the quotient. We then lift it to the common group ring by
+changing the exceptional prime in the approximation.
+
 For the rest of the proof set \(F=f\). The automorphism \(\alpha\)
 of \(P\) fixes the center of each of the indicated group rings of \(P\),
 because a central element has coefficients constant on conjugacy
 classes. Hence it defines a central Picard class on the quotient.
-We construct the automorphism of \(\Z G\) separately below.
+We will detect the class on \(\Z G\) by projecting back to this one.
 
 Coleman's modular theorem~\cite[Theorem~1]{Coleman} concerns a field
 of characteristic \(p\). We give the orbit argument directly over the
@@ -1532,8 +1594,8 @@ The class of \(\alpha\) has order five over \(\Z P\) and over
 \(\Z_5 P\). It is trivial over \(\Z_p P\) for \(p\ne5\).
 \end{lemma}
 \begin{proof}
-The relation \(\alpha^5=1\) bounds the order. At \(5\) use the
-orbit argument of Coleman's lemma~\cite{Coleman}. If a unit \(u\)
+The relation \(\alpha^5=1\) bounds the order. At \(5\) we adapt
+the orbit argument of Coleman's lemma~\cite{Coleman}. If a unit \(u\)
 of \(\Z_5 P\) implemented \(\alpha\), then
 \(\alpha(s)u s^{-1}=u\) for every \(s\). Its coefficients would
 be constant on orbits for the action
@@ -1541,18 +1603,22 @@ be constant on orbits for the action
                        s\cdot t=\alpha(s)t s^{-1}
                              \qquad(s,t\in P).
 \]
-Every nonsingleton orbit has size divisible by five, while the
-augmentation of \(u\) is a \(5\)-adic unit. A singleton orbit
-must therefore occur. Its element \(t\) would satisfy
+Every nonsingleton orbit has size divisible by five. Since the
+coefficients are constant on each orbit, the absence of a singleton
+would make the augmentation of \(u\) divisible by five.
+The augmentation is a \(5\)-adic unit, so a singleton must occur.
+Its element \(t\) would satisfy
 \(\alpha(s)=tst^{-1}\) for every \(s\), contradicting
 Section~\ref{sec:base}. This proves nontriviality at \(5\), and
-hence over \(\Z\). At every other prime use \(w_P\) in~\eqref{eq:wP}.
+hence over \(\Z\). At every other prime \(w_P\) in~\eqref{eq:wP}
+is already a unit.
 \end{proof}
 
 \subsection{The lift to the full ring}
 \begin{proof}[Proof of Theorem~\ref{thm:main}\textup{(3)}]
-Use the same \(w\) and the same ordered factors as for~\eqref{eq:integral}, but now take \(u=u_{150}(5)\). We claim that
-the required element is
+We retain \(w\) and the ordered factors of~\eqref{eq:integral}.
+Only the exceptional prime changes. We now take \(u=u_{150}(5)\).
+We claim that the required element is
 \begin{equation}\label{eq:class}
      [\Lambda_\beta]\in\Picent(\Lambda),\qquad
      \beta=\Ad(u)|_\Lambda .
@@ -1579,21 +1645,22 @@ The kernel is a two-sided ideal, invariant under rational inner
 conjugation. Its intersection with \(\Lambda\) is exactly the kernel
 of \(\Z G\to\Z P\), so \(\beta\) induces \(\Ad(\bar u)\) on \(\Z P\).
 By~\eqref{eq:w}, \(\bar w=w_P\). The product \(\bar u w_P^{-1}\)
-is a unit at \(5\) by Lemma~\ref{lem:crt} and at all other primes
-by~\eqref{eq:wP}. Hence it is a unit of \(\Z P\). The induced
-automorphism thus differs from \(\alpha\) by integral inner
-conjugation. If \(\beta\) were inner over \(\Z_5G\), projection of
-an implementing unit would give an inner automorphism on \(\Z_5 P\),
-contrary to Lemma~\ref{lem:baseclass}. The local and integral classes
-therefore have order exactly five.
+is a unit at \(5\) by Lemma~\ref{lem:crt}. At every other prime
+the same lemma and~\eqref{eq:wP} show that both factors are units.
+Hence the product is a unit of \(\Z P\), so the induced automorphism
+differs from \(\alpha\) by integral inner conjugation. Projection
+commutes with completion. If \(\beta\) were inner over \(\Z_5G\),
+the image of an implementing unit would give an inner automorphism
+on \(\Z_5 P\), contrary to Lemma~\ref{lem:baseclass}.
+The integral class and its image at this prime thus have order five.
 \end{proof}
 
-The unit \(u\) in~\eqref{eq:class} need not have order five.
-What matters is that its fifth power belongs to the integral unit
-group. The underlying left module of \(\Lambda_\beta\) is free even
-though the bimodule class is nontrivial. This distinguishes the
-Picard calculation from the lattice calculation of
-Section~\ref{sec:crt}.
+The order assertion concerns the bimodule class. The unit \(u\)
+in~\eqref{eq:class} need not have order five. Its fifth power is an
+integral unit, which makes the fifth tensor power of the bimodule
+trivial. The underlying left module of \(\Lambda_\beta\) is already
+free. Thus the Picard calculation detects information that the
+lattice calculation of Section~\ref{sec:crt} does not.
 
 One can isolate the contribution of the quotient to~\eqref{eq:class}.
 Since \(|N|\) divides \(d_{150}(5)\), every scaled factor from a
@@ -1610,9 +1677,9 @@ The classification is confined to these twists. It gives neither a
 classification of all normalized group bases of \(\Z G\) nor a
 minimal order for odd-order counterexamples.
 
-García-Lucas already gives two-prime examples for every pair of
-distinct odd primes~\cite[Theorem~A]{GarciaLucas}. A reduction of
-\emph{this family} to two primes would require a different argument.
+Garc\'{\i}a-Lucas constructs two-prime examples for every pair of
+distinct odd primes~\cite[Theorem~A]{GarciaLucas}. Neither normal
+factor in the present construction can simply be dropped.
 Deleting \(B\) leaves an action independent of \(F\), while deleting
 \(A\) lets \(\alpha_F\) on the complement absorb the twist.
 At prime-power order, Roggenkamp and Scott's conjugacy theorem for
@@ -1621,18 +1688,20 @@ the integral isomorphism problem~\cite{RS,RSnil}. The nontrivial
 class on \(\Z_5 P\) is consistent with that theorem, since
 \(\alpha\) carries the normalized group basis \(P\) to itself.
 
-\subsection{Reproducibility}
-The standalone deterministic program \texttt{verify.py} uses integer
-arithmetic and exact fractions. It encodes \(a+b\omega\) by \(a+5b\)
-for the standard representatives. It checks the carries in~\eqref{eq:carry}, the
-operators on the nine basis directions of \(M\), the finite fields,
-the weights in~\eqref{eq:rep} and the complete basis tensor~\eqref{eq:tensor}. Some counts are recorded below.
+\subsection{Finite computations}
+The accompanying program \texttt{verify.py} uses integer arithmetic
+and exact fractions. It encodes \(a+b\omega\) by \(a+5b\) for the
+standard representatives. It checks the carries in~\eqref{eq:carry},
+the operators on the nine basis directions of \(M\), the finite
+fields, the weights in~\eqref{eq:rep} and the complete basis
+tensor~\eqref{eq:tensor}. The first table records the sizes of
+the tests and the numbers of surviving maps.
 \begin{center}
 \begin{tabular}{@{}lr@{}}
 \toprule
 Calculation & Count\\
 \midrule
-Invertible maps on \(X\), then~\eqref{eq:semi}, then label preservation
+Invertible maps on \(X\), first relation in~\eqref{eq:semi}, label test
   & \(480,\ 48,\ 2\)\\
 Generator pairs in the last commutator test & \(31\,250\)\\
 Pairs \((c,h)\) tested against the commutator tensor & \(15\,625\)\\
@@ -1642,17 +1711,23 @@ Central projectors and subprojectors for \(\Q P\) at \(F=f\) & \(7,\ 30\)\\
 \bottomrule
 \end{tabular}
 \end{center}
-The counts of linear data concern necessary conditions for an
-isomorphism. They do not count isomorphisms. The program also checks the five distinct values
-\(0,2,4,1,3\) of \(\partial(tf)(1,\omega)\) for \(t=0,1,2,3,4\).
+The first row records successive necessary conditions on linear
+maps. Counting the surviving maps alone cannot count group
+isomorphisms, since the actions on the remaining coordinates still
+have to be determined.
+The program tests the proposed lift for all 625 differences and checks
+the five distinct values \(0,2,4,1,3\) of \(\partial(tf)(1,\omega)\)
+for \(t=0,1,2,3,4\).
 
 The local and simultaneous orbit checks use \(F=f\). For \(\phi=0\),
 \(L\) is the intersection of the kernels of \(\tr(\rho\,\cdot)\)
 for the inputs \(\rho=\lambda,\mu\) on which \(\theta\) is nonzero,
 by~\eqref{eq:rep}. For \(\phi\ne0\) a line requires \(\theta=0\)
 and is exactly \(\ker\tr(\nu\,\cdot)\) by Section~\ref{sec:unit}.
-Thus precisely three of the six lines occur. Both tests include \(0\)
-and \(X\), using one grid per ordered subspace pair except \((X,X)\).
+Examples~\ref{ex:line} and~\ref{ex:nonlinear} realize two of the three
+lines. A linear character supported on the other input summand
+realizes the third. Both tests include \(0\) and \(X\), with one
+grid per ordered pair of subspaces except \((X,X)\).
 \begin{center}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -1666,10 +1741,13 @@ Three realizable lines & \(84\) & \(1\,680\) & \(42\,000\) & \(12\)\\
 These counts omit Fourier multiplicities. On a common line \(J=kx_0\)
 let \(b\) lift the difference of the two indices. Then
 \(\tr(x_0\Delta)=-\partial f(x_0,b)\) by~\eqref{eq:d}. The form is
-nonzero by~\eqref{eq:test-f}, so exactly the four nonzero differences
-in \(X/J\) require correction. The program retains the \(D\)-coordinate
-and tracks \(v_{-k_0}\) by its action label, using the fifth-power
-identity proved in Proposition~\ref{prop:correction}. Separately it
+nonzero by~\eqref{eq:test-f}. In dimension two a nonzero alternating
+form has zero radical. The kernel obtained by fixing the first
+argument is therefore the common line itself, so precisely the four
+nonzero differences in \(X/J\) require correction. The program retains
+the \(D\)-coordinate and tracks \(v_{-k_0}\) by its action label,
+using the fifth-power identity proved in
+Proposition~\ref{prop:correction}. Separately it
 checks the matching indices and the trace pairing of
 Example~\ref{ex:nonlinear}, testing the four nonidentity scalar actions
 on every element of each coefficient field against both basis vectors.
@@ -1677,85 +1755,96 @@ on every element of each coefficient field against both basis vectors.
 The program checks the quotient projectors by integer convolution.
 At precision \(150\) it computes \(d_{150}(199)\) and \(d_{150}(5)\)
 and tests all three residues for each. For a five-entry block
-of~\eqref{eq:small} it multiplies the \(24\) scaled transvections and
-the reversed inverse over the integral group ring of a cyclic group
-of order five, before sending its generator to \(ze_0\). It checks
-both inverse products and the congruences to the identity away from
-the distinguished prime in \(S\) and to the prescribed diagonal and
-its inverse at that prime.
-It does not construct the full group rings, enumerate all Fourier
-terms, or print the coefficients of the final integral basis.
-The proof of Theorem~\ref{thm:main} is independent of the program.
+of~\eqref{eq:small} it multiplies the \(24\) scaled transvections
+and forms the reverse product of their inverses over the integral
+group ring of a cyclic group of order five. The program checks both
+inverse products there. The identities pass to the actual corner by
+the homomorphism sending the cyclic generator to \(ze_0\), whose
+fifth power is the corner identity. For the primes in \(S\) it also
+checks the congruences in the cyclic group ring. At the distinguished
+prime the forward and reverse products are congruent to the prescribed
+diagonal and its inverse, respectively. At the other two primes both
+are congruent to the identity.
 
-\medskip
-\noindent\emph{Software and source.} See the
+These computations do not construct the full group rings, enumerate
+all Fourier terms or compute the final integral basis. The proof of
+Theorem~\ref{thm:main} is independent of the program.
+
+The manuscript source and program are available in the
 \href{https://github.com/zxcipo753/odd-order-counterexamples-integral-group-ring-isomorphism-problem}{companion repository}.
 
 \section*{Formalization}
 The accompanying Lean~4 archive
-\begin{center}\small\texttt{odd-order-isomorphism-problem-integral-group-rings-lean4-v102.tar.gz}\end{center}
-formalizes all sixteen numbered results of this manuscript (Theorem~\ref{thm:main}, eleven lemmas, and four propositions) in Lean~4.35.0 against Mathlib, with independent replay verification using Lean's kernel checker, \texttt{leanchecker-paranoid}, and \texttt{nanoda\_bin} under the standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The two numbered examples (Examples~\ref{ex:line} and~\ref{ex:nonlinear}) and unnumbered remarks remain outside the formalization; finite orbit representatives and complements are fixed using classical choice rather than the optional lexicographic convention of Section~10, and no Lean proof depends on \texttt{verify.py}.
+\begin{center}\small\texttt{odd-order-isomorphism-problem-integral-group-rings-lean4-v103.tar.gz}\end{center}
+formalizes the sixteen numbered results of this manuscript (Theorem~\ref{thm:main}, eleven lemmas, and four propositions) in Lean~4.35.0 against Mathlib, with independent replay verification using Lean's kernel checker, \texttt{leanchecker-paranoid}, and \texttt{nanoda\_bin} under the standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The two numbered examples (Examples~\ref{ex:line} and~\ref{ex:nonlinear}) and unnumbered remarks remain outside the formalization; finite orbit representatives and complements are fixed using classical choice rather than the optional lexicographic convention of Section~\ref{sec:crt}, and no Lean proof depends on \texttt{verify.py}.
 
 \section*{Author contributions and AI disclosure}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
+\raggedright
+\urlstyle{same}
 
 \bibitem{Coleman}
-D.~B. Coleman,
-\href{https://doi.org/10.2307/2034735}{On the modular group ring of a \(p\)-group},
-\emph{Proc. Amer. Math. Soc.} \textbf{15} (1964), 511--514.
+D.~B. Coleman, On the modular group ring of a \(p\)-group,
+\emph{Proc. Amer. Math. Soc.} \textbf{15} (1964), no.~4, 511--514.
+\href{https://doi.org/10.1090/S0002-9939-1964-0165015-8}{\nolinkurl{https://doi.org/10.1090/S0002-9939-1964-0165015-8}}.
 
 \bibitem{GarciaLucas}
-Diego García-Lucas,
+D. Garc\'{\i}a-Lucas,
 \href{https://github.com/diegog-l/oddiso/blob/c7a48a90b12910bffead870e2003bd22c2c8e316/odd_iso_family.tex}{\emph{Infinite families of odd-order groups with isomorphic integral group rings}},
-preprint dated 5 December 2026, \texttt{odd\_iso\_family.tex},
-\url{https://github.com/diegog-l/oddiso}.
-The associated formalization was
-\href{https://data.palomar-registry.org/entries/PALOMAR-2026-12-09-000028-v1.json}{registered in Palomar on 9 December 2026}.
+preprint, 5 December 2026.
+\href{https://github.com/diegog-l/oddiso}{\nolinkurl{https://github.com/diegog-l/oddiso}}.
+\href{https://data.palomar-registry.org/entries/PALOMAR-2026-12-09-000028-v1.json}{Palomar registration of the formalization of Theorem~A}, 9 December 2026.
 
 \bibitem{Hertweck}
-M. Hertweck,
-\href{https://doi.org/10.2307/3062112}{A counterexample to the isomorphism problem for integral group rings},
-\emph{Ann.\ of Math.} (2) \textbf{154} (2001), 115--138.
+M. Hertweck, A counterexample to the isomorphism problem for integral
+group rings, \emph{Ann.\ of Math.} (2) \textbf{154} (2001), no.~1, 115--138.
+\href{https://doi.org/10.2307/3062112}{\nolinkurl{https://doi.org/10.2307/3062112}}.
 
 \bibitem{Hertweck2004}
-M. Hertweck,
-\href{https://doi.org/10.18419/opus-4717}{\emph{Contributions to the integral representation theory of groups}},
-Habilitationsschrift, Universit\"at Stuttgart, 2004.
+M. Hertweck, \emph{Contributions to the integral representation
+theory of groups}, Habilitationsschrift, Universit\"at Stuttgart, 2004.
+\href{https://doi.org/10.18419/opus-4717}{\nolinkurl{https://doi.org/10.18419/opus-4717}}.
 
 \bibitem{HigmanThesis}
-G. Higman,
-\emph{Units in group rings},
+G. Higman, \emph{Units in group rings},
 D.Phil.\ thesis, University of Oxford, 1940.
+\href{https://doi.org/10.5287/ora-bmo6o5bjx}{\nolinkurl{https://doi.org/10.5287/ora-bmo6o5bjx}}.
 
 \bibitem{Higman}
-G. Higman,
-\href{https://doi.org/10.1112/plms/s2-46.1.231}{The units of group-rings},
-\emph{Proc. London Math. Soc.} (2) \textbf{46} (1940), 231--248.
+G. Higman, The units of group-rings,
+\emph{Proc. London Math. Soc.} (2) \textbf{46} (1940), no.~1, 231--248.
+\href{https://doi.org/10.1112/plms/s2-46.1.231}{\nolinkurl{https://doi.org/10.1112/plms/s2-46.1.231}}.
 
 \bibitem{JM}
-S. Jackowski and Z. Marciniak,
-\href{https://doi.org/10.1016/0022-4049(87)90028-4}{Group automorphisms inducing the identity map on cohomology},
-\emph{J. Pure Appl. Algebra} \textbf{44} (1987), 241--250.
+S. Jackowski and Z. Marciniak, Group automorphisms inducing the
+identity map on cohomology, \emph{J. Pure Appl. Algebra}
+\textbf{44} (1987), nos.~1--3, 241--250.
+\href{https://doi.org/10.1016/0022-4049(87)90028-4}{\nolinkurl{https://doi.org/10.1016/0022-4049(87)90028-4}}.
+
+\bibitem{Keating}
+M.~E. Keating, Outer automorphisms and non-trivial Picard groups,
+\emph{Mathematika} \textbf{26} (1979), no.~1, 103--105.
+\href{https://doi.org/10.1112/S0025579300009682}{\nolinkurl{https://doi.org/10.1112/S0025579300009682}}.
 
 \bibitem{MdR}
-L. Margolis and \'A. del R\'{\i}o,
-\href{https://doi.org/10.32037/AGTA-2019-009}{Finite subgroups of group rings: a survey},
+L. Margolis and \'A. del R\'{\i}o, Finite subgroups of group rings: a survey,
 \emph{Adv. Group Theory Appl.} \textbf{8} (2019), 1--37.
+\href{https://doi.org/10.32037/AGTA-2019-009}{\nolinkurl{https://doi.org/10.32037/AGTA-2019-009}}.
 
 \bibitem{RS}
-K.~W. Roggenkamp and L.~L. Scott,
-\href{https://doi.org/10.2307/1971362}{Isomorphisms of \(p\)-adic group rings},
-\emph{Ann.\ of Math.} (2) \textbf{126} (1987), 593--647.
+K.~W. Roggenkamp and L.~L. Scott, Isomorphisms of \(p\)-adic group rings,
+\emph{Ann.\ of Math.} (2) \textbf{126} (1987), no.~3, 593--647.
+\href{https://doi.org/10.2307/1971362}{\nolinkurl{https://doi.org/10.2307/1971362}}.
 
 \bibitem{RSnil}
-K.~W. Roggenkamp and L.~L. Scott,
-\href{https://doi.org/10.1017/CBO9780511600647.031}{The isomorphism problem for integral group rings of finite nilpotent groups},
-in \emph{Proceedings of Groups---St Andrews 1985},
+K.~W. Roggenkamp and L.~L. Scott, The isomorphism problem for integral
+group rings of finite nilpotent groups, in \emph{Proceedings of
+Groups -- St.~Andrews 1985} (E.~F. Robertson and C.~M. Campbell, eds.),
 London Math. Soc. Lecture Note Ser. \textbf{121},
-Cambridge Univ. Press, Cambridge, 1987, 291--299.
+Cambridge Univ. Press, Cambridge, 1987, Chapter~29, 291--299.
+\href{https://doi.org/10.1017/CBO9780511600647.031}{\nolinkurl{https://doi.org/10.1017/CBO9780511600647.031}}.
 
 \end{thebibliography}
 \end{document}
-

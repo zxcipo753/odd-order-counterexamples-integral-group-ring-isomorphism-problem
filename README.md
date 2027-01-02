@@ -1,35 +1,31 @@
 # Five groups of odd order and a central Picard class of their common integral group ring
 
-Qian Peng and Peiwei Wu · January 1, 2027 · Release 1.0.2
+Qian Peng and Peiwei Wu &middot; Version 1.0.3 &middot; First released January 1, 2027
 
-[Manuscript](main.tex) · [Verification program](verify.py) · [Citation](CITATION.cff) · [Repository](https://github.com/zxcipo753/odd-order-counterexamples-integral-group-ring-isomorphism-problem)
+[Manuscript](main.pdf) &middot; [Manuscript source](main.tex) &middot; [Verification program](verify.py) &middot; [Citation](CITATION.cff) &middot; [Concept DOI](https://doi.org/10.5281/zenodo.25859617) &middot; [Repository](https://github.com/zxcipo753/odd-order-counterexamples-integral-group-ring-isomorphism-problem)
 
-An alternating form classifies all 625 linear twists in a family of groups of order $5^{11}\cdot149^{150}\cdot199^{150}$. The five isomorphism types have a common augmented integral group ring $\mathbb ZG$. We construct an explicit class of exact order five in $\operatorname{Picent}(\mathbb ZG)$.
+An alternating form classifies 625 linear twists of groups of order $5^{11}\cdot149^{150}\cdot199^{150}$ into five isomorphism types. Each type contains 125 twists. The five groups have a common augmented integral group ring $\mathbb ZG$. The construction also gives an explicit class of exact order five in $\operatorname{Picent}(\mathbb ZG)$.
 
-## Prior work and release history
+## Relation to earlier work
 
-Diego García-Lucas gave the first public odd-order counterexamples in [*Infinite families of odd-order groups with isomorphic integral group rings*](https://github.com/diegog-l/oddiso), dated **5 December 2026**. [Theorem A](https://github.com/diegog-l/oddiso/blob/c7a48a90b12910bffead870e2003bd22c2c8e316/odd_iso_family.tex#L66-L80) gives $p$ pairwise non-isomorphic, directly indecomposable groups with isomorphic integral group rings for every pair of distinct odd primes $p,q$. These two-prime families already include five groups when $p=5$. [Lemmas 2.3–2.4](https://github.com/diegog-l/oddiso/blob/c7a48a90b12910bffead870e2003bd22c2c8e316/odd_iso_family.tex#L144-L204) give the single-scalar Chinese remainder approximation and the elementary factorization used to apply it.
+Diego Garc&iacute;a-Lucas gave the first public odd-order counterexamples (5 December 2026) via two-prime families in [*Infinite families of odd-order groups with isomorphic integral group rings*](https://github.com/diegog-l/oddiso). For any distinct odd primes $p,q$, [Theorem A](https://github.com/diegog-l/oddiso/blob/c7a48a90b12910bffead870e2003bd22c2c8e316/odd_iso_family.tex#L66-L80) gives $p$ pairwise non-isomorphic, directly indecomposable groups with isomorphic integral group rings. This already gives five groups for $p=5$. We adapt the elementary factorization and single-scalar approximation of [Lemmas 2.3&ndash;2.4](https://github.com/diegog-l/oddiso/blob/c7a48a90b12910bffead870e2003bd22c2c8e316/odd_iso_family.tex#L144-L206) to two normal factors. Deleting either factor in our family makes all the twists isomorphic.
 
-[Version 1.0.0](https://doi.org/10.5281/zenodo.25859618) omitted this prior work. [Version 1.0.1](https://doi.org/10.5281/zenodo.25860674) corrected that omission and explained which parts of the construction depend on the two normal factors of this three-prime family. Version 1.0.2 attaches the accompanying Lean 4 formalization archive (`odd-order-isomorphism-problem-integral-group-rings-lean4-v102.tar.gz`) without altering any numbered mathematical statement. Deleting either normal factor makes all twists in this family isomorphic. The proof for this family is self-contained.
-
-## Formalization
-
-The release archive `odd-order-isomorphism-problem-integral-group-rings-lean4-v102.tar.gz` (distributed under the MIT License for its original Lean 4 sources and verification scripts) formalizes all sixteen numbered results of the manuscript (Theorem A, eleven lemmas, and four propositions) in Lean 4.35.0 against Mathlib, with independent replay verification using Lean's kernel checker, `leanchecker-paranoid`, and `nanoda_bin` under the standard foundational axioms (`propext`, `Classical.choice`, and `Quot.sound`). Examples 8.2–8.3 and unnumbered discussion remain outside the formalization; classical choice fixes finite orbit representatives and complements rather than imposing the optional lexicographic ordering of Section 10, and no Lean proof depends on `verify.py`.
+[Keating](https://doi.org/10.1112/S0025579300009682) obtained nontrivial Picard classes from outer automorphisms of groups of prime-power order. Here the quotient detects a class on the full three-prime group ring.
 
 ## Reading the proof
 
-- **Sections 2–4** define the actions and classify the twists. For $E=\mathbb F_{25}$, $\omega^2=2$ and $f(x)=\omega x^5$, the invariant is $\partial F(x,y)=\operatorname{tr}(xF(y)-yF(x))$. The representatives $G_{tf}$ for $t=0,1,2,3,4$ give values $0,2,4,1,3$ at $(1,\omega)$. This separates all ten pairs. Each fiber contains 125 twists.
-- **Sections 5–9** compare two localized isomorphisms. When the stabilizer lines coincide, a central correction and a permutation of matrix units reconcile the actions. The comparison factors as $\prod_j(1+n_j)$ with $n_j^2=0$. Every word in the $n_j$ has denominator dividing $5^3|N|$, where $|N|=149^{150}199^{150}$.
-- **Section 10** constructs a rank-one generator by scaling all the $n_j$ by one CRT integer. Any integer precision $a\ge150$ suffices. For the integral isomorphism take the least nonnegative $d_a(199)$ congruent to 1 modulo $199^a$ and 0 modulo $5^a$ and $149^a$. The bound is not claimed to be minimal.
-- **Section 11** takes $F=f$, $a=150$ and distinguished prime 5. The resulting central Picard class has order five over the integers and over the 5-adic integers. It becomes trivial at every other prime.
-- **Section 12** states the scope of the classification and the finite checks.
+- **Sections 2&ndash;4** define the actions and classify the twists. For $E=\mathbb F_{25}$, $\omega^2=2$ and $f(x)=\omega x^5$, the invariant is $\partial F(x,y)=\operatorname{tr}(xF(y)-yF(x))$. Evaluating it at $(1,\omega)$ gives $0,2,4,1,3$ for $G_{tf}$ with $t=0,1,2,3,4$, separating all ten pairs.
+- **Sections 5&ndash;9** compare the localized isomorphisms. When the stabilizer lines coincide, a group element restores commutation with the stabilizer and a permutation unit restores the action on coefficients. The comparison factors as $\prod_j(1+n_j)$ with $n_j^2=0$. Every word in the $n_j$ has denominator dividing $5^3|N|$, where $|N|=149^{150}199^{150}$.
+- **Section 10** scales all factors by one Chinese remainder scalar. The integral isomorphism uses the least nonnegative $d_a(199)$ congruent to 1 modulo $199^a$ and 0 modulo $5^a$ and $149^a$. Every integer precision $a\ge150$ suffices. The proof makes no claim of minimality.
+- **Section 11** keeps the factor order fixed and uses $F=f$ and $d_{150}(5)$. The bimodule class has exact order five over the integers and the 5-adic integers. It becomes trivial over the $p$-adic integers for every other prime $p$.
+- **Section 12** describes the scope of the classification and the finite checks.
 
-## Run the checks
+## Running the checks
 
-Use Python 3.8 or later with the standard library. From the directory containing `verify.py`, run
+The program requires Python 3.8 or later and only the standard library. From this directory, run
 
 ~~~sh
-OMP_NUM_THREADS=1 python3 -I -B -W error verify.py
+python3 -I -B -W error verify.py
 ~~~
 
 A successful run exits with status 0 and ends with
@@ -38,17 +34,37 @@ A successful run exits with status 0 and ends with
 PASS: finite checks only. See main.tex for the algebraic proofs.
 ~~~
 
-The standalone deterministic program checks field arithmetic, carries, the representation relations, the commutator tensor and the linear conditions for classification. For **$F=f$** it tests the local coefficient identities and transport on two sets of subspaces. Each uses one grid per ordered pair of subspaces, excluding $(X,X)$.
+The program checks field arithmetic, carries, representation identities and the commutator tensor. It tests the proposed lift for all 625 twist differences. The counts 480, 48 and 2 are numbers of linear maps surviving successive necessary conditions.
 
-| Lines included | Orbits | Cells | Transports | Nonzero corrections |
+For $F=f$ the program tests local coefficient identities and transport on two sets of subspaces. Each test uses one grid per ordered pair of subspaces except $(X,X)$.
+
+| Lines tested | Orbits | Cells | Transports | Nonzero corrections |
 |---|---:|---:|---:|---:|
-| All six lines in the enlarged test | 159 | 3,135 | 78,375 | 24 |
+| All six lines | 159 | 3,135 | 78,375 | 24 |
 | Three lines realized by Fourier labels | 84 | 1,680 | 42,000 | 12 |
 
-These counts omit Fourier multiplicities. The transport check tracks the correcting unit by its action label and uses the proved fifth-power identity. A separate nonlinear example tests the matched coordinates, trace pairing and reciprocal scalars in both coefficient fields.
+The counts omit Fourier multiplicities. The transport check records the correcting unit by its action label and uses the fifth-power identity proved in Section 7. A separate nonlinear example tests the matched coordinates, trace pairing and reciprocal scalar actions in both coefficient fields.
 
-The program checks quotient projectors by integer convolution. At precision 150 it checks both CRT integers, the 24 ordered transvections of a five-entry quotient block, their reversed inverse and the local congruences. It does not enumerate the full groups or their characters, construct the full rings, or expand the final integral basis. The algebraic proofs are independent of the program.
+The program checks the quotient projectors by integer convolution. At precision 150 it tests all three residues for each of the two scalars. In the integral group ring of a cyclic group of order five it checks a product of 24 scaled transvections, the reversed inverse, both inverse products and the required congruences. Evaluation in the actual corner, integral descent and the order of the Picard class are proved in the paper. The program does not construct the full group rings or enumerate all Fourier terms.
 
-## Citation and license
+## Formalization in Lean 4
 
-Use [CITATION.cff](CITATION.cff) for this release. [Zenodo metadata](.zenodo.json) accompanies the source. The manuscript and Python verification program are distributed under [Creative Commons Attribution 4.0 International](LICENSE); the accompanying Lean 4 formalization archive is distributed separately under the MIT License. Correspondence may be sent to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au).
+The accompanying [Lean 4 archive](https://github.com/zxcipo753/odd-order-counterexamples-integral-group-ring-isomorphism-problem/releases/download/v1.0.3/odd-order-isomorphism-problem-integral-group-rings-lean4-v103.tar.gz) formalizes the sixteen numbered results of the manuscript (Theorem A, eleven lemmas, and four propositions) in Lean 4.35.0 against Mathlib, with independent replay checks using `leanchecker`, `leanchecker-paranoid`, and `nanoda_bin` under `propext`, `Classical.choice`, and `Quot.sound`. The archive contains **36,462,307 bytes** and has SHA-256 digest `3f0a2023dba581da83b02e264f082f9e02a566933152d2f8c91840d4353e1a07`. Examples 8.2–8.3 and unnumbered remarks remain outside the formalization; finite orbit representatives and complements are chosen via classical choice rather than the optional lexicographic convention of Section 10, and no Lean proof depends on `verify.py`. The archived `replay.sh` (`a521dd6b...`) differs from the script digest (`39575655...`) recorded in the historical dual-replay logs only in `nanoda_bin` executable path discovery and log formatting; the pinned kernel binary digests, proof exports, and historical replay logs are preserved verbatim.
+
+Unpack the archive into a `lean4/` subdirectory beside `main.tex` and `verify.py` to run its integrity check:
+
+~~~sh
+mkdir -p lean4
+tar -xzf odd-order-isomorphism-problem-integral-group-rings-lean4-v103.tar.gz -C lean4
+(cd lean4 && shasum -a 256 -c SHA256SUMS && python3 -I -B -W error audit.py && python3 -I -B -O -W error audit.py)
+~~~
+
+## AI Disclosure
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
+
+## Citation and licensing
+
+[CITATION.cff](CITATION.cff) gives the software citation. The manuscript (`main.tex` and `main.pdf`) and the standalone verification program (`verify.py`) in this repository are distributed under [Creative Commons Attribution 4.0 International](LICENSE) (see also [`.zenodo.json`](.zenodo.json)). The Lean 4 formalization library and its audit scripts inside the separate Lean 4 release archive are distributed under the MIT License included in that archive.
+
+Correspondence goes to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au).
